@@ -1,6 +1,14 @@
 window.SELECTED_COLLECTIONS = {
   "drawings": [
     {
+      "key": "union-square-transverse",
+      "src": "/assets/images/Projects/Union%20Square%20Museum/transverse-section.webp",
+      "title": "Museum of the City of New York",
+      "width": 2600,
+      "height": 1463,
+      "captionTitle": "Museum of the City of New York, Transverse Section"
+    },
+    {
       "key": "curanto-cookhouse-exploded-axon",
       "src": "/assets/images/selected/drawings/curanto-cookhouse-exploded-axon-4ade4414.webp",
       "title": "Curanto Cookhouse",
@@ -83,6 +91,14 @@ window.SELECTED_COLLECTIONS = {
   ],
   "models": [
     {
+      "key": "union-square-section-model",
+      "src": "/assets/images/Projects/Union%20Square%20Museum/section-white.webp",
+      "title": "Museum of the City of New York",
+      "width": 2304,
+      "height": 1296,
+      "captionTitle": "Museum of the City of New York, Sectional Model"
+    },
+    {
       "key": "1",
       "src": "/assets/images/selected/models/1-929b18c3.webp",
       "title": "Hunter's Point Cooperative Housing",
@@ -121,15 +137,15 @@ window.SELECTED_COLLECTIONS = {
     {
       "key": "andrew-wheat-ajw288-problem-03c-final-model-15",
       "src": "/assets/images/selected/models/andrew-wheat-ajw288-problem-03c-final-model-15-40f088ad.webp",
-      "title": "Borinquen Healing Center",
+      "title": "Borinquen Center",
       "width": 2000,
       "height": 1333,
-      "captionTitle": "Borinquen Healing Center, Final Model",
+      "captionTitle": "Borinquen Center, Final Model",
       "materials": "Laser-cut AlphaCore · Sanded acrylic"
     },
     {
       "key": "do4a0315",
-      "src": "/assets/images/selected/models/do4a0315-06768a20.webp",
+      "src": "/assets/images/selected/models/do4a0315-06768a20.webp?v=00ae1c0147",
       "title": "[de]construct + [re]configure",
       "width": 2000,
       "height": 1333,
@@ -156,7 +172,7 @@ window.SELECTED_COLLECTIONS = {
     },
     {
       "key": "model-01-cropped",
-      "src": "/assets/images/selected/models/model-01-cropped-white-background.webp",
+      "src": "/assets/images/selected/models/model-01-cropped-white-background.webp?v=96e30ef206",
       "title": "[de]construct + [re]configure",
       "width": 2000,
       "height": 1125,
@@ -386,6 +402,30 @@ window.SELECTED_COLLECTIONS = {
   ],
   "sketchbook": [
     {
+      "key": "mcny-hall",
+      "src": "/assets/images/sketch-studies/mcny-hall.webp",
+      "title": "Sketchbook",
+      "width": 1737,
+      "height": 2200,
+      "captionTitle": "MCNY, early main hall study"
+    },
+    {
+      "key": "mcny-spine",
+      "src": "/assets/images/sketch-studies/mcny-spine.webp",
+      "title": "Sketchbook",
+      "width": 2200,
+      "height": 1274,
+      "captionTitle": "MCNY, view along the central spine"
+    },
+    {
+      "key": "mcny-park-path",
+      "src": "/assets/images/sketch-studies/mcny-park-path.png",
+      "title": "Sketchbook",
+      "width": 1836,
+      "height": 2376,
+      "captionTitle": "MCNY, park path through Union Square"
+    },
+    {
       "key": "img-9544",
       "src": "/assets/images/selected/sketchbook/img-9544-30b3059c.webp",
       "title": "Sketchbook",
@@ -400,19 +440,19 @@ window.SELECTED_COLLECTIONS = {
       "height": 2000
     },
     {
-      "key": "img-9554",
-      "src": "/assets/images/selected/sketchbook/img-9554-d9374112.webp",
-      "title": "Sketchbook",
-      "width": 2000,
-      "height": 1613
-    },
-    {
       "key": "img-9680",
       "src": "/assets/images/selected/sketchbook/img-9680-aba5c04b.webp",
       "title": "Sketchbook",
       "width": 2000,
       "height": 1841,
       "captionTitle": "Pike Place Market, Seattle"
+    },
+    {
+      "key": "img-9554",
+      "src": "/assets/images/selected/sketchbook/img-9554-d9374112.webp",
+      "title": "Sketchbook",
+      "width": 2000,
+      "height": 1613
     },
     {
       "key": "img-9682",
@@ -451,19 +491,19 @@ window.SELECTED_COLLECTIONS = {
     {
       "key": "andrew-wheat-ajw288-03c-exterior-render-02",
       "src": "/assets/images/selected/renderings/andrew-wheat-ajw288-03c-exterior-render-02-ac86292f.webp",
-      "title": "Borinquen Healing Center",
+      "title": "Borinquen Center",
       "width": 2000,
       "height": 1294,
-      "captionTitle": "Borinquen Healing Center, Exterior Courtyard",
+      "captionTitle": "Borinquen Center, Exterior Courtyard",
       "production": "Rhino · Photoshop"
     },
     {
       "key": "andrew-wheat-ajw288-03c-interior-render",
       "src": "/assets/images/selected/renderings/andrew-wheat-ajw288-03c-interior-render-b95af309.webp",
-      "title": "Borinquen Healing Center",
+      "title": "Borinquen Center",
       "width": 2000,
       "height": 1500,
-      "captionTitle": "Borinquen Healing Center, Interior Commons",
+      "captionTitle": "Borinquen Center, Interior Commons",
       "production": "Rhino · Photoshop"
     },
     {

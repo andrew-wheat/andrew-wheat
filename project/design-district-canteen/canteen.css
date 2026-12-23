@@ -1,0 +1,132 @@
+/* Keep the full elevations at one scale with room for the original model photographs. */
+#project-content .project-story-frame[class*="--canteen-"] {
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  min-height: 0;
+  padding-block: clamp(28px, 3.8vw, 60px);
+  scroll-margin-top: 52px;
+}
+#project-content [class*="--canteen-"] .project-story-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: min(72vw, 1060px);
+  min-height: 0;
+  gap: clamp(20px, 3vw, 48px);
+  align-items: center;
+}
+#project-content [class*="--canteen-"] .project-story-item {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  inset: auto;
+  margin: 0;
+}
+#project-content [class*="--canteen-"] img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: none;
+}
+#project-content .project-story-frame--canteen-ends .project-story-board {
+  width: min(68vw, 970px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+}
+#project-content .project-story-frame--canteen-grid > img { width: min(70vw, 990px); aspect-ratio: auto 2670 / 969; }
+#project-content .project-story-frame--canteen-longs .project-story-item--inner img { aspect-ratio: auto 2810 / 690; }
+#project-content .project-story-frame--canteen-longs .project-story-item--outer img { aspect-ratio: auto 2810 / 682; }
+#project-content .project-story-frame--canteen-ends img { aspect-ratio: auto 1370 / 625; }
+#project-content .project-story-frame--canteen-profiles > img { width: min(66vw, 946px); aspect-ratio: auto 2800 / 1636; }
+#project-content .project-story-frame--canteen-making .project-story-board {
+  width:min(37.5vw, 50svh, 486px);
+  margin-inline:auto;
+}
+#project-content .project-story-frame--canteen-making img { aspect-ratio:auto 3 / 4; }
+@media (max-width: 650px) {
+  #project-content #assembly .project-story-board { width:min(81vw,395px); }
+}
+img[src*="canteen-assembly.webp"] { filter: url("#assembly-yellow"); }
+img:is([src*="model-top-view-shot-04"],[src*="close-up-shot-02"],[src*="model%20Top%20View%20Shot%2004"],[src*="Close%20Up%20Shot%2002"]) { filter:url("#lighter-yellow"); }
+img:is([src*="model-front-view-shot-01-ed3983f488"],[src*="Model%20Front%20View%20Shot%2001"]) { filter:url("#front-yellow"); }
+#project-content .project-story-frame--canteen-cut > img { width: min(60vw, 838px); aspect-ratio: auto 2753 / 1792; }
+#project-content .project-story-frame--canteen-truss-d > img { width: min(68vw, 86svh, 925px); aspect-ratio: auto 1266 / 932; }
+#project-content .project-story-frame--canteen-truss-d { padding-bottom: clamp(86px, 9vw, 140px); }
+.project-lightbox:has(.canteen-zoom) { background: #fff; }
+.project-lightbox-figure.canteen-zoom {
+  display: grid;
+  justify-items: center;
+  width: min(93vw, 2000px);
+  grid-template-columns: minmax(0, 1fr);
+  max-height: 90svh;
+}
+.canteen-viewport {
+  width: 100%;
+  max-height: 80svh;
+  overflow: auto;
+  min-width: 0;
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+}
+.canteen-zoom .project-lightbox-image {
+  width: 100%;
+  max-height: 80svh;
+  object-fit: contain;
+  transition: none !important;
+  cursor: zoom-in;
+}
+.canteen-zoom .canteen-viewport.is-magnified img {
+  width: max(180%, 1600px);
+  max-width: none;
+  height: auto;
+  max-height: none;
+  cursor: zoom-out;
+}
+.canteen-zoom .project-lightbox-close { position: fixed; top: 10px; right: 12px; }
+.canteen-zoom .project-lightbox-caption { font-size: 13px; }
+.canteen-static { margin-inline: var(--grid-edge); }
+.canteen-static a, .canteen-static img { display: block; width: 100%; height: auto; }
+.canteen-static a { margin-block: 3rem; }
+@media (min-width: 960px) {
+  #project-content .project-story-frame[class*="--canteen-"] { min-height: min(86svh, 950px); }
+  #project-content .project-story-frame#plan { min-height: min(64svh, 710px); }
+  #project-content .project-story-frame#load-path { min-height: min(92svh, 1050px); padding-block: clamp(48px, 3.8vw, 75px); scroll-margin-top: 4svh; }
+}
+@media (max-width: 768px) {
+  #project-content [class*="--canteen-"] .project-story-board,
+  #project-content .project-story-frame[class*="--canteen-"] > img { width: 86vw; }
+  #project-content .project-story-frame--canteen-ends .project-story-board { width: 83vw; grid-template-columns: 1fr; }
+  #project-content #load-path > img, #project-content #plan > img { width: min(93vw, 100%); }
+  .canteen-zoom .project-lightbox-image, .canteen-viewport { max-height: 73svh; }
+}
+
+.canteen-reading {
+  position: fixed;
+  pointer-events: none;
+  z-index: 10005;
+  font: 500 13px/1.3 var(--font-copy, Arial, sans-serif);
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+  background: #fff;
+  color: #141414;
+  padding: 4px 7px;
+}
+.canteen-indicator {
+  position: fixed;
+  pointer-events: none;
+  z-index: 10004;
+  transform: translate(-50%,-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid #111;
+}
+
+.canteen-reading[hidden], .canteen-indicator[hidden] { display:none; }
+body.has-custom-cursor:has(#load-path img:hover) .site-cursor { opacity:0; }
+body.has-custom-cursor #project-content #load-path img { cursor: crosshair !important; }
+@media print {
+ .canteen-reading, .canteen-indicator { display:none; }
+}
+

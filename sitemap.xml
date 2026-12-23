@@ -64,6 +64,13 @@
     </image:image>
   </url>
   <url>
+    <loc>https://andrew-wheat.com/project/union-square-museum/</loc>
+    <image:image>
+      <image:loc>https://andrew-wheat.com/assets/images/Projects/Union%20Square%20Museum/museum-oblique.webp</image:loc>
+      <image:title>Three-quarter view of the museum model showing the skylights, arched gallery and subway beneath Union Square Park.</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://andrew-wheat.com/project/legacy-square-stage/</loc>
     <image:image>
       <image:loc>https://andrew-wheat.com/assets/images/Projects/Legacy%20Square/legacy-square-card.webp</image:loc>

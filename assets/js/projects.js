@@ -1,6 +1,316 @@
+// The catalogue, detail arrows, and static build share this order.
+window.portfolioWorkList = function (items, archive = false) {
+  const list = items.filter(item => !item.siteHidden && Boolean(item.workArchiveOnly) === archive);
+  if (archive) return list;
+  return list.sort((a, b) => Number(a.id === "ncsu-cates-west") - Number(b.id === "ncsu-cates-west"));
+};
+window.criticProfiles = {
+  "Marta H. Wisniewska": "https://aap.cornell.edu/people/marta-h-wisniewska/",
+  "Tom Carruthers": "https://www.dreamthecombine.com/info#:~:text=Tom%20Carruthers%2C%20FAAR",
+  "Hanna Tulis": "https://aap.cornell.edu/people/hanna-tulis/",
+  "Ethan Chan": "https://aap.cornell.edu/wp-content/uploads/2025/05/Ethan_Chan_Resume.pdf",
+  "Andrew Lucia": "https://aap.cornell.edu/people/andrew-lucia/",
+  "Mark Cruvellier": "https://aap.cornell.edu/people/mark-r-cruvellier/",
+  "Eduardo Terán": "https://labs.aap.cornell.edu/ccl/team/eduardo-teran",
+  "Michael Jefferson": "https://aap.cornell.edu/people/michael-jefferson/"
+};
+window.criticProfileLinks = function(project, value, escapeHtml) {
+  const affiliation = project.criticAffiliation;
+  const links = value.split(", ").map(name => {
+    const url = affiliation === "PAU"
+      ? "https://pau.studio/who/#:~:text=" + encodeURIComponent(name)
+      : window.criticProfiles[name];
+    if (!url) return escapeHtml(name);
+    const title = url.endsWith(".pdf") ? ' title="Cornell AAP faculty CV (PDF)"' : "";
+    return '<a class="critic-profile" href="' + escapeHtml(url) + '"' + title +
+      ' target="_blank" rel="noopener noreferrer">' + escapeHtml(name) + '</a>';
+  }).join(", ");
+  return affiliation ? links + " (" + escapeHtml(affiliation) + ")" : links;
+};
+
 window.PORTFOLIO_PROJECTS = [
   {
+    "id": "union-square-museum",
+    "criticAffiliation": "PAU",
+    "workCategory": "Academic",
+    "title": "Museum of the City of New York",
+    "year": "2026",
+    "location": "Union Square, New York City",
+    "affiliation": "Cornell University",
+    "course": "Exhibiting the City",
+    "studio": "Fall 2026, Cornell AAP NYC",
+    "professors": "Vishaan Chakrabarti, Kutay Biberoğlu, Junxi Wu",
+    "partners": "Nancy (Yi Jia) Liu",
+    "metadataGroups": [
+      [
+        "Studio: Exhibiting the City",
+        "Term: Fall 2026, Cornell AAP NYC",
+        "Critics: Vishaan Chakrabarti, Kutay Biberoğlu, Junxi Wu"
+      ],
+      [
+        "Museum design: Andrew Wheat",
+        "Archive design: Nancy (Yi Jia) Liu"
+      ]
+    ],
+    "type": "Academic / Civic architecture / Museum",
+    "themes": [
+      "museum",
+      "public space",
+      "transit",
+      "urban infrastructure",
+      "circulation"
+    ],
+    "summary": "An academic proposal by Andrew Wheat for a satellite of the Museum of the City of New York beneath Union Square Park.",
+    "description": "A ramp follows the diagonal of Broadway beneath Union Square Park, bringing a new branch of the Museum of the City of New York to the subway entrance. On the way to the train, commuters can look into the galleries before they reach the turnstiles.",
+    "tectonics": "",
+    "imageBase": "assets/images/Projects/Union Square Museum/",
+    "thumbnail": "museum-oblique.webp",
+    "heroImage": "museum-oblique.webp",
+    "overviewImage": "museum-oblique.webp",
+    "overviewImageAlt": "Three-quarter view of the museum model showing the skylights, arched gallery and subway beneath Union Square Park.",
+    "workImageAlt": "Three-quarter view of the museum model showing the skylights, arched gallery and subway beneath Union Square Park.",
+    "workThumbnail": "assets/images/Projects/Union Square Museum/museum-oblique.webp",
+    "workThumbnailAlt": "assets/images/Projects/Union Square Museum/arches.webp",
+    "workListThumbnail": "assets/images/Projects/Union Square Museum/museum-oblique.webp",
+    "story": [
+      {
+        "layout": "union-thesis",
+        "statement": "The Museum of the City of New York must inject itself within the flow of the city that never sleeps."
+      },
+      {
+        "layout": "story-text",
+        "text": "For many New Yorkers, the museum opens after they start work and closes before they leave. We proposed a 24/7 institution along Broadway by staggering the hours of the Union Square museum and three neighborhood archives at the Roosevelt Building, Colonnade Row and 3181 Broadway.\n\nI designed the museum beneath Union Square, and Nancy Liu designed all three archives."
+      },
+      {"layout":"union-hours","src":"institution-hours.webp","caption":"Proposed daily schedule for the museum and archives along Broadway, showing visitors, staff and performers over 24 hours."},
+      {
+        "layout": "union-network",
+        "items": [
+          {
+            "src": "museum-network.webp",
+            "caption": "Diagram of the museum below Union Square and three archives along Broadway by Nancy Liu and Andrew Wheat.",
+            "label": "One museum and three archives · Nancy Liu and Andrew Wheat"
+          }
+        ]
+      },
+      {
+        "src": "union-square-context.webp",
+        "caption": "Collage of the Greenmarket, a public gathering and the surrounding buildings of Union Square.",
+        "layout": "union-context"
+      },
+      {
+        "layout": "story-text",
+        "text": "At Union Square, shoppers weave between Greenmarket stalls while commuters take a direct route to the subway. Where those paths cross, the park rises into a low hill and the entrance ramp slips beneath it."
+      },
+      {
+        "layout": "union-site-models",
+        "items": [
+          {
+            "src": "site-model-clean.webp",
+            "caption": "Photographic study model of the buildings and streets enclosing Union Square."
+          },
+          {
+            "src": "park-study.webp",
+            "caption": "White site model showing the line of skylights across Union Square Park."
+          }
+        ]
+      },
+      {
+        "src": "site-plan-light.webp",
+        "caption": "Site plan showing Broadway crossing Union Square Park between the subway entrances and the north pavilion.",
+        "layout": "drawing"
+      },
+      {
+        "layout": "union-sketches",
+        "items": [
+          {
+            "src": "sketch-park-hill.webp",
+            "caption": "Ink perspective of the park hill rising over the arched museum entrance at Union Square."
+          },
+          {
+            "src": "sketch-hall.webp",
+            "caption": "The linear stair beneath the arched roof of the main hall."
+          },
+          {
+            "src": "sketch-gallery.webp",
+            "caption": "Perspective study along the narrow side gallery beneath a skylight."
+          },
+          {
+            "src": "sketch-park-path.webp",
+            "caption": "Ink view along the park path between trees and the sloping roof in Union Square."
+          },
+          {
+            "src": "sketch-central-hall.webp",
+            "caption": "The spiral stair beyond the city model in the central hall."
+          },
+          {
+            "src": "sketch-theater.webp",
+            "caption": "Ink perspective from the tiered theater seating toward the stage."
+          }
+        ]
+      },
+      {
+        "layout": "story-text",
+        "text": "The first glimpse of the city model comes from above. As the ramp turns along the edge of the hall, the skyline rises to eye level. By the time visitors reach the gallery floor, they can pick out individual blocks."
+      },
+      {
+        "layout": "union-axon",
+        "src": "circulation-axon.webp",
+        "caption": "Exploded axonometric of the park roof, steel arches, ramps and museum floor. The red line follows the descent from Broadway.",
+        "notes": [
+          [
+            "Park surface",
+            "Rows of skylights follow the slope of the hill. In the gallery, the changing angle of the sun marks the passing hours."
+          ],
+          [
+            "Steel frame",
+            "Each arch spans the width of the hall. The trusses grow shallower as the two sides of the site converge."
+          ],
+          [
+            "Museum ramps",
+            "The red line traces the long route around the hall. A spiral stair connects the three levels directly."
+          ]
+        ]
+      },
+      {
+        "layout": "union-plans",
+        "items": [
+          {
+            "src": "plan-three-studio.webp",
+            "label": "Level 3",
+            "caption": "Entry plan with the Broadway ramp, subway access and museum check-in.",
+            "note": "The Broadway ramp meets the subway entrance. Across the vestibule, the museum opens onto the upper edge of the hall."
+          },
+          {
+            "src": "plan-two-studio.webp",
+            "label": "Level 2",
+            "caption": "Mezzanine plan with the long gallery and collections workroom.",
+            "note": "The mezzanine brings the long gallery, the collections workroom and the lounge to the edge of the hall."
+          },
+          {
+            "src": "plan-one-studio.webp",
+            "label": "Level 1",
+            "caption": "Lower plan with the main gallery, auditorium, café and collections storage.",
+            "note": "At the foot of the ramp, the main gallery fills the widest part of the plan. The auditorium fits into the narrow end."
+          }
+        ]
+      },
+      {
+        "layout": "story-text",
+        "text": "From the park, the museum appears as a low hill crossed by skylights. The section reveals how much room that small rise makes below ground. Between the subway tunnels, the hall opens to the full height of all three levels."
+      },
+      {
+        "src": "transverse-section-studio.webp",
+        "caption": "Transverse section through the park, central hall and subway tunnels.",
+        "layout": "drawing"
+      },
+      {
+        "src": "longitudinal-section-studio.webp",
+        "caption": "Longitudinal section through the auditorium, central hall and north pavilion.",
+        "layout": "drawing"
+      },
+      {
+        "layout": "story-text",
+        "text": "Three models test how to span the tapering hall. The middle study lifts the lower chord into an arch. As the gallery narrows, the arch flattens and the park slopes back to grade."
+      },
+      {
+        "src": "span-studies.webp",
+        "caption": "Three structural study models comparing rectangular openings, an arched lower chord and a diagonal web.",
+        "layout": "image"
+      },
+      {
+        "layout": "story-text",
+        "text": "At the north pavilion, a wall of glass block filters the view between the ramp and the station. Through the glass, passing commuters and trains appear as moving patches of color."
+      },
+      {
+        "layout": "union-glass",
+        "items": [
+          {
+            "src": "glass-block.webp",
+            "caption": "Glass block collage showing pedestrians, a passenger and a subway train passing behind translucent walls.",
+            "label": "Glass block study · Movement through the wall"
+          }
+        ]
+      },
+      {
+        "layout": "union-detail",
+        "items": [
+          {
+            "src": "pavilion-detail-studio.webp",
+            "caption": "Wall section at the north pavilion showing the planted roof, glass block and the ramp landings."
+          },
+          {
+            "src": "truss-detail.webp",
+            "caption": "Detail of the model where the arch and gallery frame meet."
+          }
+        ]
+      },
+      {
+        "layout": "story-text",
+        "text": "With the roof lifted off the four-bay model, the steel arches are exposed. With the roof in place, bands of daylight fall across the model of New York, tracing the slope of the park overhead."
+      },
+      {
+        "layout": "union-pair",
+        "items": [
+          {
+            "src": "roof-lift.webp",
+            "caption": "Lifting the planted roof from the four-bay sectional model."
+          },
+          {
+            "src": "arches.webp",
+            "caption": "The uncovered model with four steel arches spanning the main hall."
+          }
+        ]
+      },
+      {
+        "src": "section-white.webp",
+        "caption": "The completed transverse model with the hall between two subway tunnels.",
+        "layout": "image"
+      },
+      {
+        "layout": "story-text",
+        "heading": "Companion Archives — Nancy Liu",
+        "text": "Along Broadway, Nancy Liu adapted three existing buildings to give each neighborhood a place to explore its history. Residents can study local records at the Roosevelt Building, attend an evening performance at Colonnade Row or hear live jazz at 3181 Broadway beneath the 125th Street viaduct."
+      },
+      {
+        "layout": "union-archives",
+        "items": [
+          {
+            "src": "archive-roosevelt.webp",
+            "caption": "Roosevelt Building archive study by Nancy Liu. The red line traces circulation through the archive.",
+            "label": "Roosevelt Building · Archive\nNancy Liu"
+          },
+          {
+            "src": "archive-colonnade.webp",
+            "caption": "Colonnade Row archive study by Nancy Liu. The red line traces circulation through the auditorium.",
+            "label": "Colonnade Row · Auditorium\nNancy Liu"
+          },
+          {
+            "src": "archive-viaduct.webp",
+            "caption": "3181 Broadway and the viaduct archive study by Nancy Liu. The red line traces circulation through the jazz bar.",
+            "label": "3181 Broadway · Jazz bar\nNancy Liu"
+          },
+          {"src":"liu-26.webp","className":"drawing-0","label":"Roosevelt Building · Nancy Liu","caption":"Roosevelt Building, exploded axonometric by Nancy Liu."},
+          {"src":"liu-32.webp","className":"drawing-0","label":"Colonnade Row · Nancy Liu","caption":"Colonnade Row, exploded axonometric by Nancy Liu."},
+          {"src":"liu-36.webp","className":"drawing-0","label":"3181 Broadway · Nancy Liu","caption":"3181 Broadway, exploded axonometric by Nancy Liu."},
+          {"src":"liu-27-fine.webp","className":"drawing-1","label":"Roosevelt Building · Nancy Liu","caption":"Roosevelt Building, plan by Nancy Liu."},
+          {"src":"liu-33-fine.webp","className":"drawing-1","label":"Colonnade Row · Nancy Liu","caption":"Colonnade Row, plan by Nancy Liu."},
+          {"src":"liu-37-fine.webp","className":"drawing-1","label":"3181 Broadway · Nancy Liu","caption":"3181 Broadway, plan by Nancy Liu."},
+          {"src":"liu-28-fine.webp","className":"drawing-2","label":"Roosevelt Building · Nancy Liu","caption":"Roosevelt Building, section by Nancy Liu."},
+          {"src":"liu-34-fine.webp","className":"drawing-2","label":"Colonnade Row · Nancy Liu","caption":"Colonnade Row, section by Nancy Liu."},
+          {"src":"liu-38-fine.webp","className":"drawing-2","label":"3181 Broadway · Nancy Liu","caption":"3181 Broadway, section by Nancy Liu."},
+          {"src":"liu-detail.webp","className":"drawing-3","label":"Archive detail · Nancy Liu","caption":"Archive detail section by Nancy Liu."},
+          {"src":"liu-screen.webp","className":"drawing-3","label":"Roosevelt Building model · Nancy Liu","caption":"A landing behind the perforated screen in Nancy Liu’s Roosevelt Building model."},
+          {"className":"archive-interior","src":"interior-roosevelt.webp","caption":"Daylight enters the Roosevelt Building archive above a glazed walkway. Rendering by Nancy Liu.","label":"Roosevelt Building · Rendering by Nancy Liu"},
+          {"className":"archive-interior","src":"interior-colonnade.webp","caption":"Tiered seating faces the stage at Colonnade Row. Rendering by Nancy Liu.","label":"Colonnade Row · Rendering by Nancy Liu"},
+          {"className":"archive-interior","src":"interior-viaduct.webp","caption":"Blue light fills the jazz bar at 3181 Broadway. Rendering by Nancy Liu.","label":"3181 Broadway · Rendering by Nancy Liu"}
+        ]
+      }
+    ],
+    "shape": "strata"
+  },
+  {
     "id": "legacy-square-stage",
+    "workArchiveOnly": true,
     "workCategory": "Professional",
     "title": "Legacy Square Stage",
     "year": "2026",
@@ -238,19 +548,6 @@ window.PORTFOLIO_PROJECTS = [
         "layout": "hunters-circulation-model"
       },
       {
-        "layout": "hunters-model-row",
-        "items": [
-          {
-            "src": "1_1.png",
-            "caption": "Housing massing study."
-          },
-          {
-            "src": "2_1.png",
-            "caption": "Courtyard massing study."
-          }
-        ]
-      },
-      {
         "layout": "hunters-workshop-sequence",
         "items": [
           {
@@ -407,15 +704,16 @@ window.PORTFOLIO_PROJECTS = [
       {
         "layout": "wood-pool-floor-plans",
         "items": [
+          { "src": "Lower Floor Plan.png", "caption": "Lower floor plan.", "label": "Level 1" },
           {
             "src": "Ground Floor Plan.jpg",
             "caption": "Ground floor plan.",
-            "label": "Ground Floor"
+            "label": "Level 2"
           },
           {
             "src": "FP3.png",
             "caption": "Upper floor plan.",
-            "label": "Upper Floor"
+            "label": "Level 3"
           }
         ]
       },
@@ -846,7 +1144,7 @@ window.PORTFOLIO_PROJECTS = [
   {
     "id": "borinquen-healing-center",
     "workCategory": "Academic",
-    "title": "Borinquen Healing Center",
+    "title": "Borinquen Center",
     "year": "2024",
     "course": "Core III Studio, led by Andrea Simitch and Val Warke",
     "studio": "Fall 2024, Cornell University",
@@ -875,9 +1173,19 @@ window.PORTFOLIO_PROJECTS = [
         "text": "The healing center is conceived as a processional landscape, where rehabilitation unfolds through movement along a continuous path linking outdoor spaces and sheltered interiors. Spatial transitions, light, and material rhythm support recovery by encouraging both activity and pause."
       },
       {
+        "src": "bor-site.webp",
+        "caption": "Borinquen site plan showing the pavilions and walking paths along the Aguadilla coast.",
+        "layout": "borinquen-site"
+      },
+      {
         "src": "Floor Plan.png",
         "caption": "Ground floor plan.",
         "layout": "borinquen-floor-plan"
+      },
+      {
+        "layout": "borinquen-section",
+        "src": "bor-full.webp",
+        "caption": "Long section through the pavilions and the path as it follows the slope."
       },
       {
         "layout": "story-text",
@@ -890,9 +1198,37 @@ window.PORTFOLIO_PROJECTS = [
         "layout": "image"
       },
       {
+        "layout": "story-text",
+        "text": "Along the exercise wing, the roof extends past the enclosed rooms. A patient can move from a sheltered stretch of walkway to an open exercise area without stepping out of the shade."
+      },
+      {
+        "layout": "borinquen-section",
+        "src": "bor-exercise.webp",
+        "caption": "Exercise wing section showing the covered terrace, treatment rooms and path."
+      },
+      {
+        "layout": "borinquen-section",
+        "src": "bor-pool.webp",
+        "caption": "Pool section showing the lowered basin, shaded deck and curtains."
+      },
+      {
         "src": "Andrew Wheat_ajw288_03C_Interior Render.jpg",
         "caption": "Therapy interior view.",
         "layout": "image"
+      },
+      {
+        "layout": "story-text",
+        "text": "The path widens again at the dining hall. Tables sit along the open edge of the roof, with the kitchen just behind them. The same curtains that screen the pool can divide a room into smaller spaces."
+      },
+      {
+        "layout": "borinquen-section",
+        "src": "bor-dining.webp",
+        "caption": "Dining hall section through the shared tables and covered walkway."
+      },
+      {
+        "layout": "borinquen-section",
+        "src": "bor-kitchen.webp",
+        "caption": "Kitchen section through the serving counter and shaded threshold."
       },
       {
         "src": "Andrew Wheat_ajw288_Problem 03C_Residential Curtain System Axon Drawing.png",
@@ -928,8 +1264,8 @@ window.PORTFOLIO_PROJECTS = [
     "workThumbnail": "assets/images/work-heroes/borinquen-healing-center.webp",
     "workThumbnailAlt": "assets/images/work-heroes-alt/borinquen-healing-center.webp",
     "workListThumbnail": "assets/images/work-covers/borinquen-healing-center.webp",
-    "overviewImageAlt": "White physical site model of Borinquen Healing Center's curved processional landscape",
-    "workImageAlt": "White physical site model of Borinquen Healing Center's curved processional landscape"
+    "overviewImageAlt": "White physical site model of Borinquen Center's curved processional landscape",
+    "workImageAlt": "White physical site model of Borinquen Center's curved processional landscape"
   },
   {
     "id": "a-chair-is-a-toy",
@@ -1088,14 +1424,44 @@ window.PORTFOLIO_PROJECTS = [
     "overviewImage": "Model Front View Shot 01.png",
     "story": [
       {
+        "src": "project/design-district-canteen/drawings/canteen-grid.svg",
+        "caption": "Design District Canteen, structural plan showing the nine bays from the entrance to the bend",
+        "layout": "canteen-grid"
+      },
+      {
         "src": "Model Front View Shot 03 reduced.png",
         "caption": "Structural model front view.",
         "layout": "image"
       },
       {
+        "layout": "canteen-making",
+        "items": [
+          {
+            "src": "project/design-district-canteen/drawings/canteen-assembly.webp",
+            "className": "assembly",
+            "caption": "Numbered wire trusses laid out on the yellow site base before assembly"
+          }
+        ]
+      },
+      {
+        "src": "project/design-district-canteen/drawings/canteen-profiles.svg",
+        "caption": "Design District Canteen, transverse trusses A through I and the three end profiles",
+        "layout": "canteen-profiles"
+      },
+      {
         "src": "Close Up Shot 02.png",
         "caption": "Steel frame assembly close-up.",
         "layout": "image"
+      },
+      {
+        "src": "project/design-district-canteen/drawings/canteen-cut.svg",
+        "caption": "Design District Canteen, transverse section through frame D, with market stalls below the seating deck",
+        "layout": "canteen-cut"
+      },
+      {
+        "src": "project/design-district-canteen/drawings/canteen-truss-d.svg",
+        "caption": "Bay 05, frame D. Inward arrows show compression. Outward arrows show tension. Percentages refer to the full bay load in the gravity model.",
+        "layout": "canteen-truss-d"
       },
       {
         "src": "model Top View Shot 04.png",
@@ -1429,32 +1795,7 @@ window.PORTFOLIO_PROJECTS = [
   }
 ];
 
-window.ARCHIVED_PORTFOLIO_PROJECTS = [
-  {
-    "id": "ephemeral-diptypque",
-    "siteHidden": true,
-    "workCategory": "Academic",
-    "title": "Ephemeral Diptyque",
-    "year": "2024",
-    "studio": "Cornell Architecture",
-    "type": "Study / installation",
-    "themes": [
-      "sequence",
-      "atmosphere",
-      "image"
-    ],
-    "summary": "An architectural image sequence study exploring atmosphere, temporality, pairing, and spatial reading.",
-    "question": "How can a temporary image sequence shape architectural reading?",
-    "operation": "Use atmosphere, sequence, and image pairing as a spatial study.",
-    "position": {
-      "x": 67,
-      "y": 88,
-      "rotation": -4
-    },
-    "shape": "porous",
-    "imageBase": "assets/images/Projects/Ephemeral Diptypque/"
-  }
-];
+window.ARCHIVED_PORTFOLIO_PROJECTS = [];
 
 window.ARCHITECTURE_WORDS = [
   "collaboration",

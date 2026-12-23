@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3600 1350">
+<!-- Projected from upper left. The geometry is registered to the sheet at its native size. -->
+<g opacity="0.085">
+<path d="M6 987L1079 995L990 998L853 1026L812 1046L724 1055L664 1068L520 1080L104 1085Z"/>
+</g>
+<clipPath id="rooms"><path d="M1082 782H1251V950H1210V982H1110V941H1082Z M1260 782H1391V941H1365V982H1260Z M1401 782H1547V982H1427V941H1401Z M1557 782L1688 781V941H1660V982H1557Z M1697 781L1828 780V981H1697Z M1838 780L1969 779V980H1838Z M1978 779H2043V980H1978Z"/></clipPath>
+<g clip-path="url(#rooms)">
+<g opacity="0.082">
+<path d="M1082 782H1688V832Q1450 834 1082 833Z"/>
+<path d="M1082 782h51V982h-51Z"/>
+<path d="M1260 782h51V982h-51Z"/>
+<path d="M1401 782h51V982h-51Z"/>
+<path d="M1557 782h51V982h-51Z"/>
+<path d="M1697 781H2043V813L1697 816Z"/>
+<path d="M1697 780h35V981h-35Z"/>
+<path d="M1838 780h35V981h-35Z"/>
+<path d="M1978 780h35V981h-35Z"/>
+<path d="M1766 781h9v88h-9ZM1766 869l35 35v-89h-35ZM1899 869l35 35v-90h-35Z"/>
+<path d="M1110 941l41 41h-41ZM1427 941l41 41h-41Z"/>
+</g>
+<g opacity="0.068">
+<path d="M1082 858h22l16 16h-22Z"/>
+<path d="M1082 879h22l16 16h-22Z"/>
+<path d="M1082 900h22l16 16h-22Z"/>
+<path d="M1401 858h22l16 16h-22Z"/>
+<path d="M1401 879h22l16 16h-22Z"/>
+<path d="M1401 900h22l16 16h-22Z"/>
+<path d="M1370 858h22l9 9h-22Z"/>
+<path d="M1370 879h22l9 9h-22Z"/>
+<path d="M1370 900h22l9 9h-22Z"/>
+<path d="M1667 858h22l9 9h-22Z"/>
+<path d="M1667 879h22l9 9h-22Z"/>
+<path d="M1667 900h22l9 9h-22Z"/>
+<path d="M1330 857h40l7 7h-40Z"/>
+<path d="M1330 878h40l7 7h-40Z"/>
+<path d="M1330 899h40l7 7h-40Z"/>
+<path d="M1627 857h40l7 7h-40Z"/>
+<path d="M1627 878h40l7 7h-40Z"/>
+<path d="M1627 899h40l7 7h-40Z"/>
+</g>
+</g>
+<g opacity="0.072">
+<path d="M1902 799H1999V828H1902Z"/>
+<path d="M2985 798H3082L3056 858L2961 861Z"/>
+</g>
+<g opacity="0.095">
+<path d="M384 776h8V975H388V798L384 792Z"/>
+<path d="M664 780h8V977H668V802L664 796Z"/>
+<path d="M760 781h7V977H763V800L760 795Z"/>
+<path d="M2212 777h8V977H2216V799L2212 793Z"/>
+<path d="M2441 774h7V977H2444V793L2441 788Z"/>
+<path d="M2564 772h7V977H2567V791L2564 786Z"/>
+<path d="M2845 766h7V977H2848V785L2845 780Z"/>
+<path d="M2926 764h6V977H2929V780L2926 776Z"/>
+<path d="M3120 761h7V977H3123V780L3120 775Z"/>
+</g>
+<g opacity="0.066">
+<path d="M384 927h8l50 50h-8Z"/>
+<path d="M664 930h8l49 49h-8Z"/>
+<path d="M760 931h7l48 48h-7Z"/>
+<path d="M2441 937h7l40 40h-7Z"/>
+<path d="M2564 937h7l40 40h-7Z"/>
+<path d="M2926 937h6l38 38h-6Z"/>
+<path d="M3120 937h7l38 38h-7Z"/>
+</g>
+</svg>

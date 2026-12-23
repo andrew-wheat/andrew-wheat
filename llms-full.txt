@@ -8,6 +8,19 @@ Through Cornell University Sustainable Design, Andrew contributes to interdiscip
 
 ## Work
 
+### Museum of the City of New York
+
+- Canonical URL: https://andrew-wheat.com/project/union-square-museum/
+- Year: 2026
+- Category: Academic
+- Course: Exhibiting the City
+- Museum design: Andrew Wheat
+- Archive design: Nancy (Yi Jia) Liu
+
+An academic proposal by Andrew Wheat for a satellite of the Museum of the City of New York beneath Union Square Park.
+
+A ramp follows the diagonal of Broadway beneath Union Square Park, bringing a new branch of the Museum of the City of New York to the subway entrance. On the way to the train, commuters can look into the galleries before they reach the turnstiles.
+
 ### Legacy Square Stage
 
 - Canonical URL: https://andrew-wheat.com/project/legacy-square-stage/
@@ -87,7 +100,7 @@ Produce stand and material reuse project by Andrew Wheat exploring assembly, dis
 
 Designed as a piece of working architecture, the produce stand responds directly to the food pantry's reliance on folding card tables, retaining their mobility and affordability while addressing shortcomings of organization, hygiene, and display. The proposal combines a produce display with an integrated workstation, allowing food preparation and distribution to occur within a single, compact assembly. A hinged surface activates the stand during use, propping open to elevate and clearly present produce, then folding flat for storage and transport. The system remains lightweight and easily movable, preserving the operational flexibility of existing tables. Rather than functioning as furniture alone, the stand operates as an infrastructural object embedded within daily routines. At the scale of the hand and body, it extends the broader project's emphasis on legibility, economy, and care, translating architectural values into the ordinary but essential rituals of food distribution.
 
-### Borinquen Healing Center
+### Borinquen Center
 
 - Canonical URL: https://andrew-wheat.com/project/borinquen-healing-center/
 - Year: 2024

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3600 3456">
+<!-- Projected from upper left. The geometry is registered to the sheet at its native size. -->
+<g opacity="0.085">
+<path d="M893 2556H2914L3018 2660L987 2651Z"/>
+</g>
+<clipPath id="wall"><path d="M1150 2088Q1520 2090 1913 2077V2411H1840V2519H1660V2411H1485V2519H1150Z"/></clipPath>
+<g clip-path="url(#wall)">
+<g opacity="0.082">
+<path d="M1150 2088L1913 2077V2211Q1640 2218 1280 2219V2519H1150Z"/>
+<path d="M1660 2411L1768 2519H1660Z"/>
+<path d="M1515 2271h120l55 55h-120Z"/>
+</g>
+<g opacity="0.075">
+<path d="M1860 2198h53l44 44h-53Z"/>
+<path d="M1860 2251h53l44 44h-53Z"/>
+<path d="M1860 2304h53l44 44h-53Z"/>
+<path d="M1452 2308h178l18 18h-178Z"/>
+<path d="M1452 2362h178l18 18h-178Z"/>
+</g>
+</g>
+<g opacity="0.078">
+<path d="M1939 2077Q2488 2054 2914 2024V2044L1980 2097H1959Z"/>
+</g>
+<clipPath id="curtains"><path d="M1940 2105H2160Q2171 2290 2168 2502H1940ZM2529 2105H2777L2904 2430V2460L2830 2488L2769 2428Q2745 2399 2719 2423L2647 2422Q2536 2208 2529 2105Z"/></clipPath>
+<g clip-path="url(#curtains)">
+<g opacity="0.083">
+<path d="M1940 2105H2168V2189L2058 2194V2503H1940Z"/>
+<path d="M2529 2105H2904V2146L2529 2171Z"/>
+<path d="M2603 2105h21l105 105h-21Z"/>
+</g>
+</g>
+<g opacity="0.095">
+<path d="M1185 2089h21V2519H1195V2146L1185 2131Z"/>
+<path d="M1952 2095h21V2519H1962V2152L1952 2137Z"/>
+<path d="M2207 2067h21V2519H2217V2124L2207 2109Z"/>
+<path d="M2400 2056h22V2519H2410V2115L2400 2100Z"/>
+<path d="M2437 2053h20V2519H2446V2107L2437 2093Z"/>
+<path d="M2603 2044h21V2519H2613V2101L2603 2086Z"/>
+</g>
+<g opacity="0.065">
+<path d="M2207 2381h21l136 136h-21Z"/>
+<path d="M2400 2381h21l136 136h-21Z"/>
+<path d="M2437 2381h21l136 136h-21Z"/>
+<path d="M2603 2381h21l136 136h-21Z"/>
+</g>
+</svg>

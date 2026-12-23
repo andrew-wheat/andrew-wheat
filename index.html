@@ -2,6 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://andrew-wheat.com; font-src 'self' data:; connect-src 'self'; manifest-src 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Andrew Wheat | Architecture &amp; Design</title>
     <meta name="description" content="Andrew Wheat is a designer and Bachelor of Architecture student at Cornell University working across civic architecture, housing, material systems, and landscape.">
@@ -38,7 +40,8 @@
     <meta name="twitter:image:alt" content="Portrait of Andrew Wheat">
     <meta property="profile:first_name" content="Andrew">
     <meta property="profile:last_name" content="Wheat">
-    <link rel="stylesheet" href="/assets/css/styles.css?v=20261110-header-rendering">
+    <link rel="stylesheet" href="/assets/css/styles.css?v=20261223-mcny1">
+    <link rel="stylesheet" href="/assets/css/portfolio-grid.css?v=20261223-mcny1">
     <script id="site-schema" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -140,14 +143,15 @@
 
     <main class="minimal-landing" id="main">
       <div class="minimal-landing-media">
-        <a class="minimal-landing-visual" data-landing-carousel href="/project/wood-street-pool/" aria-label="View the Wood Street Pool project">
+        <a class="minimal-landing-visual" data-landing-carousel href="/project/union-square-museum/" aria-label="View the Museum of the City of New York project">
           <span class="minimal-landing-track">
-            <img data-image-skeleton class="minimal-landing-slide" src="/assets/images/optimized/hero-2-newer-465e602ddb.webp" alt="Wood Street Pool natatorium interior" data-project-href="/project/wood-street-pool/" data-project-label="Wood Street Pool" aria-hidden="false" fetchpriority="high" decoding="async">
-            <img data-image-skeleton class="minimal-landing-slide" src="/assets/images/optimized/hero-5c9e3444de.webp" alt="Wood Street Pool exterior rendering" data-project-href="/project/wood-street-pool/" data-project-label="Wood Street Pool" aria-hidden="true" loading="lazy" decoding="async">
-            <img data-image-skeleton class="minimal-landing-slide" src="/assets/images/optimized/3x6a0280-cropped-smaller-40d75c123f.webp" alt="Enfield Food Pantry model photograph" data-project-href="/project/enfield-food-pantry/" data-project-label="Enfield Food Pantry" aria-hidden="true" loading="lazy" decoding="async">
-            <img data-image-skeleton class="minimal-landing-slide" src="/assets/images/optimized/work-cover-photo-88e01b4705.webp" alt="Enfield Food Pantry work cover photograph" data-project-href="/project/enfield-food-pantry/" data-project-label="Enfield Food Pantry" aria-hidden="true" loading="lazy" decoding="async">
-            <img data-image-skeleton class="minimal-landing-slide" src="/assets/images/optimized/model-full-shot-f3703fe1ba.webp" alt="Full model photograph of Hunters Point Cooperative Housing" data-project-href="/project/hunters-point/" data-project-label="Hunters Point Cooperative Housing" aria-hidden="true" loading="lazy" decoding="async">
-            <img data-image-skeleton class="minimal-landing-slide" src="/assets/images/optimized/model-01-cropped-white-background.webp" alt="Adjustable model from deconstruct and reconfigure" data-project-href="/project/deconstruct-reconfigure/" data-project-label="[de]construct + [re]configure" aria-hidden="true" loading="lazy" decoding="async">
+            <img data-image-skeleton class="minimal-landing-slide" srcset="/assets/images/responsive/8c3f0ad5e0c59b-352.webp 352w, /assets/images/responsive/8c3f0ad5e0c59b-480.webp 480w, /assets/images/responsive/8c3f0ad5e0c59b-672.webp 672w, /assets/images/responsive/8c3f0ad5e0c59b-864.webp 864w, /assets/images/responsive/8c3f0ad5e0c59b-1200.webp 1200w, /assets/images/responsive/8c3f0ad5e0c59b-1600.webp 1600w, /assets/images/Projects/Union%20Square%20Museum/section-white.webp 2304w" sizes="(max-width: 900px) 165vw, min(1650px, 91vw)" src="/assets/images/Projects/Union%20Square%20Museum/section-white.webp" width="2304" height="1296" alt="White-background section of the Museum of the City of New York model, with the main hall between two subway tunnels." data-project-href="/project/union-square-museum/" data-project-label="Museum of the City of New York" aria-hidden="false" fetchpriority="high" decoding="async">
+            <img data-image-skeleton class="minimal-landing-slide" width="2400" height="1350" srcset="/assets/images/responsive/fe1098af3718a3-352.webp 352w, /assets/images/responsive/fe1098af3718a3-480.webp 480w, /assets/images/responsive/fe1098af3718a3-672.webp 672w, /assets/images/responsive/fe1098af3718a3-864.webp 864w, /assets/images/responsive/fe1098af3718a3-1200.webp 1200w, /assets/images/optimized/hero-2-newer-465e602ddb.webp 2400w" sizes="(max-width: 900px) 165vw, min(1650px, 91vw)" fetchpriority="low" src="/assets/images/optimized/hero-2-newer-465e602ddb.webp" alt="Wood Street Pool natatorium interior" data-project-href="/project/wood-street-pool/" data-project-label="Wood Street Pool" aria-hidden="true" loading="lazy" decoding="async">
+            <img data-image-skeleton class="minimal-landing-slide" width="2400" height="1351" srcset="/assets/images/responsive/439d5d8cc0c9c8-352.webp 352w, /assets/images/responsive/439d5d8cc0c9c8-480.webp 480w, /assets/images/responsive/439d5d8cc0c9c8-672.webp 672w, /assets/images/responsive/439d5d8cc0c9c8-864.webp 864w, /assets/images/responsive/439d5d8cc0c9c8-1200.webp 1200w, /assets/images/optimized/hero-5c9e3444de.webp 2400w" sizes="(max-width: 900px) 165vw, min(1650px, 91vw)" fetchpriority="low" src="/assets/images/optimized/hero-5c9e3444de.webp" alt="Wood Street Pool exterior rendering" data-project-href="/project/wood-street-pool/" data-project-label="Wood Street Pool" aria-hidden="true" loading="lazy" decoding="async">
+            <img data-image-skeleton class="minimal-landing-slide" width="2048" height="1152" srcset="/assets/images/responsive/26e977933fd9dd-352.webp 352w, /assets/images/responsive/26e977933fd9dd-480.webp 480w, /assets/images/responsive/26e977933fd9dd-672.webp 672w, /assets/images/responsive/26e977933fd9dd-864.webp 864w, /assets/images/responsive/26e977933fd9dd-1200.webp 1200w, /assets/images/optimized/3x6a0280-cropped-smaller-40d75c123f.webp 2048w" sizes="(max-width: 900px) 165vw, min(1650px, 91vw)" fetchpriority="low" src="/assets/images/optimized/3x6a0280-cropped-smaller-40d75c123f.webp" alt="Enfield Food Pantry model photograph" data-project-href="/project/enfield-food-pantry/" data-project-label="Enfield Food Pantry" aria-hidden="true" loading="lazy" decoding="async">
+            <img data-image-skeleton class="minimal-landing-slide" width="2304" height="1537" srcset="/assets/images/responsive/a125ecc2c02c7c-352.webp 352w, /assets/images/responsive/a125ecc2c02c7c-480.webp 480w, /assets/images/responsive/a125ecc2c02c7c-672.webp 672w, /assets/images/responsive/a125ecc2c02c7c-864.webp 864w, /assets/images/responsive/a125ecc2c02c7c-1200.webp 1200w, /assets/images/responsive/a125ecc2c02c7c-1600.webp 1600w, /assets/images/optimized/work-cover-photo-88e01b4705.webp 2304w" sizes="(max-width: 900px) 165vw, min(1650px, 91vw)" fetchpriority="low" src="/assets/images/optimized/work-cover-photo-88e01b4705.webp" alt="Enfield Food Pantry work cover photograph" data-project-href="/project/enfield-food-pantry/" data-project-label="Enfield Food Pantry" aria-hidden="true" loading="lazy" decoding="async">
+            <img data-image-skeleton class="minimal-landing-slide" width="1254" height="1254" srcset="/assets/images/responsive/35ecff57a1b292-352.webp 352w, /assets/images/responsive/35ecff57a1b292-480.webp 480w, /assets/images/responsive/35ecff57a1b292-672.webp 672w, /assets/images/optimized/model-full-shot-f3703fe1ba.webp 1254w" sizes="(max-width: 900px) 165vw, min(1650px, 91vw)" fetchpriority="low" src="/assets/images/optimized/model-full-shot-f3703fe1ba.webp" alt="Full model photograph of Hunters Point Cooperative Housing" data-project-href="/project/hunters-point/" data-project-label="Hunters Point Cooperative Housing" aria-hidden="true" loading="lazy" decoding="async">
+            <img data-image-skeleton class="minimal-landing-slide" width="2400" height="1350" srcset="/assets/images/responsive/7897bffa0be3d7-352.webp 352w, /assets/images/responsive/7897bffa0be3d7-480.webp 480w, /assets/images/responsive/7897bffa0be3d7-672.webp 672w, /assets/images/responsive/7897bffa0be3d7-864.webp 864w, /assets/images/responsive/7897bffa0be3d7-1200.webp 1200w, /assets/images/responsive/7897bffa0be3d7-1600.webp 1600w, /assets/images/optimized/model-01-cropped-white-background.webp?v=7897bffa0b 2400w" sizes="(max-width: 900px) 165vw, min(1650px, 91vw)" fetchpriority="low" src="/assets/images/optimized/model-01-cropped-white-background.webp?v=7897bffa0b" alt="Adjustable model from deconstruct and reconfigure" data-project-href="/project/deconstruct-reconfigure/" data-project-label="[de]construct + [re]configure" aria-hidden="true" loading="lazy" decoding="async">
           </span>
         </a>
         <div class="minimal-landing-controls" aria-label="Image carousel controls">
@@ -160,9 +164,9 @@
         <a class="minimal-landing-work-link" href="/work/">view work</a>
       </div>
     </main>
-    <script src="/assets/js/projects.js?v=20260922-home-carousel-v6"></script>
-    <script src="/assets/js/image-optimizations.js?v=20260922-home-carousel-v6"></script>
-    <script src="/assets/js/selected-collections.js?v=20260922-home-carousel-v6"></script>
-    <script src="/assets/js/main.js?v=20261028-editorial-type"></script>
+    <script src="/assets/js/projects.js?v=20261223-mcny1"></script>
+    <script src="/assets/js/image-optimizations.js?v=20261223-mcny1"></script>
+    <script src="/assets/js/selected-collections.js?v=20261223-mcny1"></script>
+    <script src="/assets/js/main.js?v=20261223-mcny1"></script>
   </body>
 </html>

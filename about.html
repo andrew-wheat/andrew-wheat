@@ -2,8 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; script-src 'self' 'sha256-gmlvkQR2sTL41jTR+NvWBAaD9WlSATZ9BC6EFwPLoSw='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://andrew-wheat.com; font-src 'self' data:; connect-src 'self'; manifest-src 'self'">
     <script data-legacy-redirect>location.replace("/about/" + location.search + location.hash);</script>
     <meta http-equiv="refresh" content="0; url=/about/">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>About Andrew Wheat</title>
     <meta name="description" content="Andrew Wheat is a Cornell Bachelor of Architecture student whose work explores civic space, housing, material systems, climate, and landscape.">
@@ -40,7 +42,8 @@
     <meta name="twitter:image:alt" content="Portrait of Andrew Wheat">
     <meta property="profile:first_name" content="Andrew">
     <meta property="profile:last_name" content="Wheat">
-    <link rel="stylesheet" href="/assets/css/styles.css?v=20261110-header-rendering">
+    <link rel="stylesheet" href="/assets/css/styles.css?v=20261223-mcny1">
+    <link rel="stylesheet" href="/assets/css/portfolio-grid.css?v=20261223-mcny1">
 
 
   </head>
@@ -89,7 +92,7 @@
 
       <section class="about-profile reveal" aria-label="Biography">
         <figure class="about-portrait">
-          <img data-image-skeleton src="/assets/images/About/Large%20Headshot%20BW.png?v=20260716-small-headshot" alt="Black-and-white portrait of Andrew Wheat" loading="lazy" decoding="async">
+          <img data-image-skeleton src="/assets/images/About/Large%20Headshot%20BW.png?v=20260716-small-headshot" alt="Black-and-white portrait of Andrew Wheat" width="1328" height="1993" loading="eager" fetchpriority="high" decoding="async">
         </figure>
         <div class="about-statement">
           <p>
@@ -536,9 +539,9 @@
       &copy; Andrew Wheat 2026
     </footer>
 
-    <script src="/assets/js/projects.js?v=20260922-home-carousel-v6"></script>
-    <script src="/assets/js/selected-collections.js?v=20260922-home-carousel-v6"></script>
-    <script src="/assets/js/main.js?v=20261028-editorial-type"></script>
+    <script src="/assets/js/projects.js?v=20261223-mcny1"></script>
+    <script src="/assets/js/selected-collections.js?v=20261223-mcny1"></script>
+    <script src="/assets/js/main.js?v=20261223-mcny1"></script>
   </body>
 </html>
 

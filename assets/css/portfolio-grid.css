@@ -1,0 +1,1008 @@
+/* Portfolio grid. Shared outer edges, 12 / 8 / 4 tracks and a 4px spacing unit. */
+:root {
+  --grid-edge: max(clamp(32px, 3.6vw, 64px), calc((100vw - 1680px) / 2));
+  --grid-gap: 24px;
+  --grid-top: calc(2 * clamp(32px, 3.6vw, 64px) + 72px);
+  --grid-width: calc(100% - 2 * var(--grid-edge));
+  --grid-tracks: repeat(12, minmax(0, 1fr));
+
+  --type-copy: 14px;
+  --type-control: 17px;
+  --type-project-copy: var(--type-copy);
+  --type-cv-copy: var(--type-copy);
+  --type-cv-subheader: var(--type-copy);
+  --type-cv-section: 16px;
+  --type-page-title: 32px;
+  --type-project-title: 24px;
+  --type-question: 17px;
+}
+body:is([data-page="work"],[data-page="project"]) { --project-gutter: var(--grid-edge); }
+body[data-page] .site-header {
+  position: fixed;
+  padding: clamp(32px, 3.6vw, 64px) var(--grid-edge);
+}
+body[data-page="work"] .page-shell:not(.error-shell),
+body[data-page] .project-shell[data-project-id] { padding-top: var(--grid-top); }
+body[data-page="work"] :is(.page-intro, .work-toolbar, .work-catalogue) {
+  width: var(--grid-width);
+  max-width: none;
+  margin-inline: auto;
+}
+/* Navigation sits outside the reading columns. */
+body[data-page] .project-page-nav {
+  inset-inline: calc((var(--grid-edge) - clamp(20px, 1.55vw, 28px)) / 2);
+}
+body[data-page] .site-copyright { padding-inline: var(--grid-edge); }
+@media (max-width: 900px) {
+  body[data-page="project"] .project-page-nav {
+    position: static;
+    margin: 32px var(--grid-edge) 0;
+  }
+  body[data-page="project"] .project-page-nav-link { width: 44px; height: 44px; }
+}
+body[data-page="work"] .page-intro h1 { margin: 0; }
+body[data-page="work"] .page-intro { margin-block: 0; }
+body[data-page="work"] .work-toolbar { margin-bottom: 48px; }
+body[data-page="work"] .work-catalogue[data-view="grid"] {
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 48px var(--grid-gap);
+  align-items: stretch;
+}
+body[data-page="work"] .work-catalogue[data-view="grid"] .project-card:nth-child(n) {
+  grid-column: auto;
+  display: grid;
+  min-height: 0;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 12px;
+}
+body[data-page="work"] .work-catalogue[data-view="grid"] .project-card .project-thumb {
+  align-self: center;
+  grid-row: 1;
+  width: 100%;
+  aspect-ratio: auto;
+  margin: 0;
+}
+body[data-page="work"] .work-catalogue[data-view="grid"] .project-card-text { grid-row: 2; min-height: 0; }
+body[data-page="work"] .work-catalogue[data-view="grid"] .project-card h2 { max-width: none; margin: 0; }
+body[data-page="landing-minimal"] .minimal-landing {
+  grid-template-columns: var(--grid-tracks);
+  column-gap: var(--grid-gap);
+  padding-inline: var(--grid-edge);
+}
+body[data-page="landing-minimal"] .minimal-landing .minimal-landing-media { grid-column: 1 / 8; width: 100%; min-width: 0; }
+body[data-page="landing-minimal"] .minimal-landing-content { grid-column: 9 / -1; width: 100%; }
+
+
+/* Top-align the 7:5 opening columns and preserve each image’s native aspect ratio. */
+body[data-page="project"] .project-shell[data-project-id] .project-editorial-hero {
+  grid-template-columns: var(--grid-tracks);
+  align-items: stretch;
+  min-height: 0;
+  padding: 0 var(--grid-edge) 64px;
+  gap: var(--grid-gap);
+}
+body[data-page="project"] .project-editorial-hero .project-editorial-cover {
+  position: relative;
+  grid-column: 1 / 8;
+  align-self: start;
+  justify-self: stretch;
+  width: auto;
+  min-width: 0;
+  min-height: 0;
+  max-width: none;
+  margin: 0;
+}
+body[data-page="project"] .project-shell[data-project-id] .project-editorial-hero .project-editorial-cover img {
+  display: block;
+  position: static;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  max-width: none;
+  object-fit: contain;
+}
+body[data-page="project"] .project-editorial-text {
+  display: flex;
+  flex-direction: column;
+  grid-column: 8 / -1;
+  align-self: start;
+  min-width: 0;
+  max-width: none;
+  gap: 16px;
+}
+.project-shell[data-project-id] .project-editorial-text h1 {
+  font-size: var(--type-project-title);
+  line-height: 1.1;
+  margin: 0;
+  text-wrap: balance;
+}
+.project-editorial-text .project-data {
+  display: grid;
+  gap: 12px;
+  margin: 4px 0 8px;
+  max-width: none;
+}
+.project-shell[data-project-id] .project-data .project-data-group { padding: 0; }
+.project-shell[data-project-id] .project-data .project-data-row {
+  grid-template-columns: calc((100% - 1.5 * var(--grid-gap)) / 2.5) minmax(0,1fr);
+  gap: var(--grid-gap);
+  padding: 0;
+}
+.project-editorial-text .project-data :is(dt,dd),
+.project-editorial-text p:not(.project-editorial-meta),
+.project-story-text p {
+  font-size: var(--type-copy);
+  line-height: 1.45;
+}
+.project-editorial-text p:not(.project-editorial-meta) {
+  margin: 0 !important;
+  max-width: none;
+  text-wrap: pretty;
+}
+.project-editorial-text p:empty { display: none; }
+.project-editorial-text > :last-child { margin-bottom: 0; }
+body[data-page="project"] .project-shell[data-project-id] {
+  --project-frame-space: 48px;
+  --gutter: var(--grid-edge);
+}
+.project-shell .project-story-frame { min-width: 0; }
+.project-shell .project-story-frame > :is(img, .project-story-board, .project-story-text, .project-question-subtitle) {
+  max-inline-size: 100%;
+  min-width: 0;
+}
+.project-shell .project-story-frame--story-text { grid-template-columns: minmax(0,1fr); }
+.project-shell .project-question-subtitle { width: min(100%, 64ch); }
+.project-shell .project-story-text p { max-width: 64ch; }
+
+
+@media (max-width: 1100px) {
+  :root { --grid-gap: 16px; }
+}
+@media (max-width: 900px) {
+  :root {
+    --grid-edge: 24px;
+    --grid-tracks: repeat(8,minmax(0,1fr));
+    --grid-top: 112px;
+  }
+  body[data-page] .site-header { padding: 24px var(--grid-edge); }
+  body[data-page="work"] .work-catalogue[data-view="grid"] {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    row-gap: 40px;
+  }
+  body[data-page="landing-minimal"] .minimal-landing .minimal-landing-media,
+  body[data-page="landing-minimal"] .minimal-landing-content { grid-column: 1 / -1; }
+
+}
+@media (max-width: 768px) {
+  :root {
+    --grid-edge: 16px;
+    --grid-tracks: repeat(4,minmax(0,1fr));
+    --grid-top: 96px;
+    --type-page-title: 28px;
+  }
+  body[data-page="project"] .project-shell[data-project-id] .project-editorial-hero {
+    gap: 24px;
+    padding-bottom: 40px;
+  }
+  body[data-page="project"] .project-editorial-hero .project-editorial-cover,
+  body[data-page="project"] .project-editorial-text {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 0;
+  }
+  body[data-page="project"] .project-shell[data-project-id] .project-editorial-hero .project-editorial-cover img {
+    position: static;
+    height: auto;
+    object-fit: contain;
+  }
+  .project-shell[data-project-id] .project-data .project-data-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+  body[data-page="work"] .catalogue-controls { width: var(--grid-width); }
+}
+
+body[data-page] main :is(p,dt,dd,li,figcaption,.project-story-text p,.project-data dt,.project-data dd,.about-statement p,.cv-item p,.contact-copy p,.project-editorial-text p:not(.project-editorial-meta)) {
+  font-family: var(--font-copy);
+  letter-spacing: normal;
+  word-spacing: normal;
+  line-height: 1.45;
+}
+body[data-page="work"] .work-catalogue[data-view] .project-card .project-card-text :is(h2,.project-card-meta,.project-number) {
+  font-size: 13px;
+  line-height: 1.45;
+}
+body[data-page] .project-data .project-data-row + .project-data-row { margin-top: 4px; }
+body[data-page] .project-editorial-text p:empty { display: none; }
+
+/* Keep full-size boards within the column boundaries. */
+@media (min-width: 769px) {
+  .project-shell[data-project-id] .project-story-frame:is(
+    .project-story-frame--chair-precedent, .project-story-frame--chair-motion-grid,
+    .project-story-frame--wood-pool-floor-plans, .project-story-frame--cookhouse-map,
+    .project-story-frame--woven-iso-large, .project-story-frame--cookhouse-plans,
+    .project-story-frame--cookhouse-study-pair, .project-story-frame--cookhouse-model-pair,
+    .project-story-frame--cookhouse-dark-grid) {
+    width: 100%;
+    padding-inline: var(--grid-edge);
+    grid-template-columns: minmax(0,1fr);
+  }
+  .project-shell[data-project-id] .project-story-frame:is(
+    .project-story-frame--chair-precedent, .project-story-frame--chair-motion-grid,
+    .project-story-frame--wood-pool-floor-plans, .project-story-frame--cookhouse-map,
+    .project-story-frame--woven-iso-large, .project-story-frame--cookhouse-plans,
+    .project-story-frame--cookhouse-study-pair, .project-story-frame--cookhouse-model-pair,
+    .project-story-frame--cookhouse-dark-grid) > :is(img,.project-story-board) {
+    width: 100%;
+    max-width: 100%;
+    column-gap: var(--grid-gap);
+  }
+}
+body[data-page] main :is(.project-data dt,.project-data dd,.cv-item,.cv-programs,.cv-item > div,.cv-section > h3, .cv-skills, .project-editorial-text, .project-card-text) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.cv-programs {grid-template-columns: minmax(0,1fr) minmax(0,1fr);}
+body[data-page="about"] .cv-section :is(h4,h5,p,.cv-skill-line) {
+  font-size: var(--type-copy);
+  line-height: 1.45;
+  letter-spacing: normal;
+}
+body[data-page="landing-minimal"] .minimal-landing :is(.minimal-landing-copy,.minimal-landing-work-link) {
+  font-size: var(--type-control);
+  line-height: 1.46;
+}
+body[data-page] .project-editorial-text .project-external-link a {
+  font-size: var(--type-copy);
+  line-height: 1.45;
+  letter-spacing: normal;
+}
+body[data-page="landing-minimal"] .minimal-landing-visual { margin: 0; max-width: none; }
+
+@media (max-width: 1150px) {
+  .project-shell[data-project-id] .project-data .project-data-row {
+    grid-template-columns: 13ch minmax(0,1fr);
+    gap: 12px;
+  }
+  .cv-programs { grid-template-columns: minmax(0,1fr); }
+  .cv-programs li { gap: 4px; }
+}
+@media (max-width: 900px) {
+  body[data-page="project"] .project-editorial-hero .project-editorial-cover,
+  body[data-page="project"] .project-editorial-text { grid-column: 1 / -1; min-height: 0; }
+  body[data-page="project"] .project-shell[data-project-id] .project-editorial-hero .project-editorial-cover img {
+    position: static;
+    height: auto;
+    object-fit: contain;
+  }
+  .cv-section .cv-item { grid-template-columns: minmax(0,1fr); }
+  .cv-section .cv-item > * { grid-column: 1; }
+}
+@media (max-width: 600px) {
+  .project-shell[data-project-id] .project-data .project-data-row {
+    grid-template-columns: minmax(0,1fr);
+    gap: 0;
+  }
+  .project-data dt { font-weight: 700; }
+  .project-editorial-text .project-data .project-data-row + .project-data-row { margin-top: 12px; }
+
+  body[data-page="work"] .work-catalogue[data-view="grid"] .project-card-text { min-height: 0; }
+}
+
+@media (max-width: 768px) {
+  body[data-page="work"] .work-catalogue[data-view="grid"] .project-card:nth-child(n) {
+    grid-row: auto;
+    grid-template-rows: auto;
+  }
+}
+@media (min-width: 901px) {
+  body[data-page="work"] .work-catalogue[data-view="list"] .project-card {
+    grid-template-columns: var(--grid-tracks);
+    column-gap: var(--grid-gap);
+    align-items: center;
+  }
+  body[data-page="work"] .work-catalogue[data-view="list"] .project-thumb-list {
+    grid-column: 1 / 4;
+    width: 100%;
+  }
+  body[data-page="work"] .work-catalogue[data-view="list"] .project-card-text { grid-column: 4 / -1; }
+}
+
+/* Hunter's Point: real type paired with the original sheet's map and symbols. */
+body[data-page="project"] .project-shell .project-story-frame--hunters-complete-diagram {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 0;
+  padding: clamp(56px, 9svh, 132px) var(--grid-edge);
+  overflow: visible;
+}
+.project-story-board.hp-context {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.12fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--grid-gap) clamp(40px, 4.5vw, 56px);
+  width: min(100%, 1680px, max(72vw, 138svh));
+  min-height: 0;
+  margin-inline: auto;
+  color: #1b1b1b;
+  font-family: var(--font-annotation);
+  font-size: var(--diagram-size, var(--type-copy));
+  font-weight: var(--weight-copy);
+  line-height: 1.18;
+}
+.hp-context p, .hp-context ol {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  letter-spacing: normal;
+}
+@media (min-width: 1361px) {
+  .project-story .hp-context :is(p, ol) {
+    line-height: inherit !important;
+    letter-spacing: inherit !important;
+  }
+}
+.project-lightbox-figure .hp-context :is(p, ol, strong) {
+  font-size: inherit !important;
+  line-height: inherit !important;
+}
+.hp-context strong { display: block; font-weight: var(--weight-title); }
+.hp-context [aria-hidden="true"] {
+  display: block;
+  background-image: var(--hp-sheet);
+  background-repeat: no-repeat;
+}
+.hp-stages, .hp-analysis, .hp-analysis ol, .hp-marks {
+  display: grid;
+  min-width: 0;
+}
+.hp-stages { align-self: stretch; align-content: space-between; gap: 2em; }
+.hp-stages p { margin-top: .7em; max-width: 38ch; }
+.hp-marks { margin-top: 1.1em; gap: .65em; }
+.hp-mark, .hp-analysis li, .hp-meter {
+  display: grid;
+  align-items: center;
+  gap: .85em;
+}
+.hp-mark { grid-template-columns: 4em minmax(0, 1fr); }
+.hp-analysis { text-align: right; gap: 2.5em; }
+.hp-analysis ol { list-style: none; gap: .42em; }
+.hp-analysis li { grid-template-columns: 1fr 1.35em; }
+.hp-meter {
+  grid-template-columns: auto 1fr auto;
+  white-space: nowrap;
+  margin-top: .45em;
+  gap: .6em;
+}
+.hp-meter + strong { margin-top: 1.35em; }
+/* Crop to x=334..968, y=30..718, with no printed captions inside the frame. */
+.hp-map { position: relative; overflow: hidden; aspect-ratio: 634 / 688; width: 100%; }
+.hp-context .hp-map > img {
+  position: absolute;
+  inset: -4.3605% auto auto -52.6814%;
+  width: 204.4164% !important;
+  height: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+}
+@media (max-width: 1360px) {
+  .project-story .hp-context {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    width: 100%;
+    line-height: var(--diagram-leading);
+  }
+  .project-story .hp-map { grid-area: 1 / 1; }
+  .project-story .hp-stages { grid-area: 1 / 2; align-self: center; gap: 24px; }
+  .project-story .hp-analysis {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr 1fr;
+    text-align: left;
+    gap: var(--grid-gap);
+    margin-top: 1em;
+  }
+  .project-story .hp-analysis li { grid-template-columns: 1.35em 1fr; }
+  .project-story .hp-analysis li [aria-hidden] { order: -1; }
+  .project-story .hp-marks { margin-top: 12px; gap: 8px; }
+  .project-story .hp-stages p { margin-top: 8px; }
+}
+@media (max-width: 800px) {
+  body[data-page="project"] .project-shell .project-story-frame--hunters-complete-diagram {
+    padding: clamp(44px, 7svh, 76px) max(22px, var(--grid-edge));
+  }
+  .project-story .hp-context, .project-story .hp-analysis {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    max-width: 516px;
+  }
+  .project-story .hp-context { width: min(100%, 516px); }
+  .project-story .hp-map { margin-bottom: 16px; }
+  .project-story .hp-stages { grid-area: auto; }
+  .project-story .hp-stages p { max-width: none; }
+  .project-story .hp-analysis { margin: 0; }
+}
+.project-lightbox-figure .hp-context {
+  width: min(94vw, 150vh, 1800px);
+  container-type: inline-size;
+  gap: min(1.4vw, 2vh);
+  padding: 1%;
+  box-sizing: border-box;
+}
+.project-lightbox-figure .hp-context > :is(.hp-stages,.hp-analysis) { font-size: min(1.04cqw, 16px); }
+@media (max-width: 800px) {
+  .project-lightbox-figure .hp-context { display: block; width: min(94vw, 78vh); }
+  .project-lightbox-figure .hp-context > :is(.hp-stages,.hp-analysis) { display: none; }
+}
+
+/* Diagram text follows the body scale. Give labels their own flow when the
+   drawing is too narrow to carry a legible overlay. */
+.project-story {
+  --diagram-size: var(--type-copy);
+  --diagram-leading: 20px;
+}
+body[data-page="project"] .project-story :is(.union-axon, .union-plans, .ncsu-process-copy, .wood-mech-notes, .wood-mech-key, .hunters-mobile-key, .project-story-text, .project-story-item--poem) :is(h2,h3,p,dt,dd,label),
+.project-story .hunters-mobile-key {
+  font-size: var(--diagram-size);
+  line-height: var(--diagram-leading);
+  letter-spacing: normal;
+}
+.project-story .union-axon h2 { margin-bottom: 8px; }
+.project-story .union-axon section + section { margin-top: 24px; }
+.project-story .project-story-text p + p { margin-top: 12px; }
+.project-story :is(.wood-mech-notes, .ncsu-process-copy) { gap: 12px; }
+.project-story .wood-mech-notes .project-story-text-label {
+  margin: 0;
+  padding-bottom: 8px;
+}
+.project-story .wood-mech-key { margin: 0; gap: 8px; }
+.project-story .wood-mech-system {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 20px var(--grid-gap);
+}
+.project-story .wood-mech-axon { min-width: 0; }
+.project-story .wood-mech-axon img { width: 100%; transform: none; }
+.project-story .wood-mech-key dt span { margin-top: 2px; }
+.project-story .union-parti svg { font-size: var(--section-label-size, 30px); }
+.project-story .union-parti text { letter-spacing: normal; }
+
+body[data-page="project"] .project-story .mobile-scroll-x,
+body[data-page="project"] .project-story .hunters-native-parti-scroll {
+  overflow: visible;
+  overscroll-behavior: auto;
+}
+body[data-page="project"] .project-story .project-story-frame--hunters-native-parti {
+  width: 100%;
+  max-width: 100%;
+}
+.project-story .hunters-native-parti-scroll .hunters-native-parti-board {
+  width: min(100%, 1680px);
+  margin-inline: auto;
+}
+.project-story .hunters-native-parti-label {
+  font-size: var(--diagram-size);
+  line-height: 1.18;
+}
+.project-story .hunters-mobile-keys { gap: 24px; }
+.project-story .hunters-mobile-key { gap: 8px; }
+.project-story .hunters-mobile-marks { gap: 8px; margin-top: 4px; }
+@media (min-width: 801px) and (max-width: 1360px) {
+  .project-story .hunters-native-parti-scroll { display: none; }
+  .project-story .hunters-mobile-composition--parti {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: var(--grid-gap);
+    margin: 0 var(--grid-edge);
+  }
+  .hunters-mobile-art--parti {
+    position: relative;
+    aspect-ratio: .91;
+    overflow: hidden;
+  }
+  .hunters-mobile-art--parti img {
+    position: absolute;
+    top: 0;
+    left: -62%;
+    width: 180%;
+    max-width: none;
+    height: auto;
+    max-height: none;
+  }
+  .hunters-mobile-composition--parti :is(.hunters-mobile-keys,.hunters-mobile-key,.hunters-mobile-marks,.hunters-mobile-mark) {
+    display: grid;
+    min-width: 0;
+  }
+  .hunters-mobile-key :is(h3,p) { margin: 0; }
+  .hunters-mobile-mark {
+    grid-template-columns: 28px minmax(0,1fr);
+    align-items: center;
+    gap: 12px;
+  }
+  .hunters-mobile-swatch { width: 28px; height: 11px; }
+  .hunters-mobile-swatch--corridor { background: #c6c8c9; }
+  .hunters-mobile-swatch--porch { background: repeating-linear-gradient(135deg,#d8dadb 0 1px,transparent 1px 4px); }
+  .hunters-mobile-swatch--landing { background: #bcebdc; }
+  .hunters-mobile-swatch--workshop { background: #ffaeb8; }
+  .hunters-mobile-swatch--vendors { background: #add5ff; }
+  .hunters-mobile-swatch--greenspace { background: repeating-linear-gradient(135deg,#bcebdc 0 1px,transparent 1px 4px); }
+}
+@media (max-width: 900px) {
+  .project-story .wood-mech-system { grid-template-columns: minmax(0,1fr); }
+  .project-story .wood-mech-system > :is(.wood-mech-axon,.wood-mech-key) {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+@media (max-width: 768px) {
+  .project-shell .project-story .mobile-scroll-x { width: 100%; min-width: 0; max-width: 100%; }
+  .project-shell .project-story .mobile-scroll-x > :is(picture,img,.project-story-board,.wood-mech-system),
+  .project-shell .project-story .mobile-scroll-x > picture > img {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+  }
+  .project-story .union-plans { column-gap: 12px; }
+}
+
+/* Invert just the painted controls. The gaps belong to the page underneath. */
+body[data-page]:not(.is-mobile-menu-open) .site-header {
+  pointer-events: none;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: white;
+  mix-blend-mode: difference;
+}
+body[data-page]:not(.is-mobile-menu-open) .site-header :is(.brand, .nav-primary-link, .menu-toggle) {
+  pointer-events: auto;
+}
+
+
+/* Same controls as the museum. All three plates occupy the same grid cell. */
+.project-shell[data-project-id] .project-story .project-story-frame--wood-pool-floor-plans {
+  box-sizing: border-box;
+  width: 100%;
+  margin-inline: 0;
+  padding-inline: var(--grid-edge);
+  grid-template-columns: minmax(0,1fr);
+}
+.union-plans.pool-plans {
+  /* Two 50% increases, capped by the page gutters. */
+  --pool-header: calc(2 * clamp(32px, 3.6vw, 64px) + 28px);
+  --pool-width: min(100%, 2.25 * max(260px, (100svh - var(--pool-header) - 76px) * 650 / 666.25));
+  width: 100%;
+  min-width: 0;
+  scroll-margin-top: var(--pool-header);
+}
+.pool-plans .pool-drawing, .pool-plans .pool-scale {
+  width: var(--pool-width);
+  margin-inline: auto;
+  justify-self: center;
+}
+.pool-drawing { container-type: inline-size; }
+@media (max-width:900px) {
+  .union-plans.pool-plans { --pool-header: 76px; }
+}
+.pool-plans .union-plan {
+  display: block;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .24s ease, visibility 0s .24s;
+  min-width: 0;
+}
+.pool-plans input:checked + label + .union-plan {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+  z-index: 1;
+}
+.pool-drawing, .pool-scale {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 650 / 640;
+  overflow: hidden;
+  isolation: isolate;
+}
+.pool-drawing svg, .pool-drawing img, .pool-scale img {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  max-height: none;
+}
+.pool-drawing svg { pointer-events: none;  }
+.pool-plans #pool-plan-0 img, .pool-drawing img[src*="Lower%20Floor"] { clip-path: inset(0 0 3%); }
+.pool-number {
+  position: absolute;
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+  font: 700 var(--pool-type, min(.786vw,11.28px))/1 Arial, Helvetica, sans-serif;
+  text-rendering: geometricPrecision;
+  color: black;
+  text-shadow: 0 0 2px white, 0 0 3px white;
+}
+.pool-plans .pool-scale {
+  grid-area: 2 / 1 / 3 / -1;
+  align-self: start;
+  aspect-ratio: 650 / 666.25;
+  pointer-events: none;
+  z-index: 2;
+  clip-path: inset(96.1% 0 0 76%);
+}
+/* Section legend: one uppercase column, level with the graphic scale. */
+.pool-plans .pool-key {
+  width: var(--pool-width);
+  box-sizing: border-box;
+  margin: calc(var(--pool-width) * .012) auto 0;
+  padding-left: calc(var(--pool-width) * .01);
+  color: #000;
+  text-align: left;
+  text-transform: uppercase;
+  font-size: var(--pool-type, min(.786vw,11.28px));
+  text-rendering: geometricPrecision;
+}
+.pool-key div { display: grid; grid-template-columns: 1.6em 1fr; }
+body[data-page="project"] .project-story .pool-plans .pool-key :is(dt,dd) {
+  margin: 0;
+  font: 400 1em/var(--pool-leading, 1.08) Arial, Helvetica, sans-serif;
+  letter-spacing: normal;
+}
+body[data-page="project"] .project-story .pool-plans .pool-key dt { font-weight: 700; }
+.project-lightbox-figure .pool-drawing { width: min(96vw,89vh,1800px); background: white; }
+
+/* Reserve room for the longest key as well as navigation and level controls. */
+@media (max-width: 768px) {
+  .union-plans.pool-plans {
+    --pool-width: min(100%, max(160px, (100svh - var(--pool-header) - 244px) * 650 / 666.25));
+  }
+  .pool-plans .pool-key { margin-top: calc(var(--pool-width) * .041 + 4px); }
+}
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 960px) {
+  .union-plans.pool-plans {
+    --pool-width: min(calc(100% - 205px), max(140px, (100svh - var(--pool-header) - 60px) * 650 / 666.25));
+    row-gap: 4px;
+  }
+  .pool-plans .union-plan { position: relative; min-height: 170px; }
+  .pool-plans .pool-drawing, .pool-plans .pool-scale { left: -102px; }
+  .pool-plans .pool-key {
+    position: absolute;
+    top: 0;
+    left: calc(50% + var(--pool-width) / 2 - 86px);
+    margin: 0;
+    padding: 0;
+    width: 185px;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .pool-plans .union-plan { transition: none; }
+}
+
+/* Wood Street Pool: the model is square and the section is a tall sheet.
+   Keep the section and its scale together when the two views stack. */
+.project-shell .project-story-frame--wood-pool-detail-pair {
+  --project-frame-space: clamp(48px, 5vw, 80px);
+  width: 100%;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
+  padding: var(--project-frame-space) var(--grid-edge);
+}
+.project-story-frame--wood-pool-detail-pair .project-story-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(36px, 5vw, 88px);
+  width: min(100%, 1600px);
+  width: min(100%, clamp(920px, 135svh, 1600px));
+  min-height: 0;
+  padding-bottom: 36px; /* native scale below section */
+}
+.project-story-frame--wood-pool-detail-pair .project-story-item {
+  width: 100%;
+  min-width: 0;
+}
+.project-story-frame--wood-pool-detail-pair :is(picture, img) {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+.project-story-frame--wood-pool-detail-pair .project-story-item:last-child img {
+  aspect-ratio: auto 1800 / 2851;
+}
+@media (max-width: 900px) {
+  .project-story-frame--wood-pool-detail-pair .project-story-board {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100%, 520px);
+    gap: clamp(24px, 6vw, 40px);
+  }
+}
+
+/* MCNY: keep the opening grid and give each drawing its own margins. */
+body[data-page="project"] .project-shell[data-project-id="union-square-museum"] {
+  --museum-edge: max(var(--grid-edge), clamp(20px, 5.5vw, 100px));
+  --museum-space: clamp(68px, 9svh, 112px);
+  --museum-gap: clamp(28px, 3.2vw, 64px);
+}
+.project-shell[data-project-id="union-square-museum"] .project-story .project-story-frame:not(.project-story-frame--story-text) {
+  box-sizing: border-box;
+  min-height: 0;
+  padding: var(--museum-space) var(--museum-edge);
+}
+.project-shell[data-project-id="union-square-museum"] :is(.project-story-frame--union-pair,.project-story-frame--union-detail) .project-story-board {
+  gap: var(--museum-gap);
+  align-items: center;
+}
+.project-shell[data-project-id="union-square-museum"] .union-plans { row-gap: clamp(24px, 3.5svh, 40px); }
+@media (max-width: 900px) {
+  body[data-page="project"] .project-shell[data-project-id="union-square-museum"] {
+    --museum-edge: clamp(18px, 5vw, 40px);
+    --museum-space: clamp(44px, 6.25svh, 68px);
+    --museum-gap: clamp(28px, 4.5svh, 48px);
+  }
+}
+
+.project-story-frame--union-detail .project-story-board:has(> :nth-child(2):last-child) > .project-story-item:first-child { grid-row: auto; }
+
+/* Union Square site models */
+.project-shell[data-project-id="union-square-museum"] .project-story-frame--union-site-models .project-story-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: min(81%, 840px);
+  min-height: 0;
+  gap: var(--museum-space);
+  justify-items: center;
+}
+.project-story-frame--union-site-models .project-story-item {
+  position: static;
+  width: 100%;
+  background: #fff;
+}
+.project-story-frame--union-site-models .project-story-item:last-child { width: 85%; max-width: 710px; }
+.project-story-frame--union-site-models .project-story-item img { width: 100%; height: auto; max-height: none; }
+.project-lightbox:has(img[src$="/site-model-clean.webp"]) { background: #fff; }
+
+
+/* The museum and its three companion archives. */
+.project-shell[data-project-id="union-square-museum"] :is(.project-story-frame--union-network,.project-story-frame--union-archives,.project-story-frame--union-glass,.project-story-frame--union-sketches) .project-story-board {
+  display: grid;
+  width: min(100%, 1320px);
+  min-height: 0;
+  grid-template-columns: minmax(0,1fr);
+  gap: var(--museum-gap);
+}
+.project-shell[data-project-id="union-square-museum"] :is(.project-story-frame--union-sketches,.project-story-frame--union-archives) .project-story-board {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+}
+.project-shell[data-project-id="union-square-museum"] .project-story-frame--union-network .project-story-board { max-width: 1020px; }
+.project-shell[data-project-id="union-square-museum"] .project-story-frame--union-archives .project-story-board { max-width: 1120px; }
+.project-shell[data-project-id="union-square-museum"] .project-story-frame--union-glass .project-story-board { max-width: 1080px; }
+.project-shell[data-project-id="union-square-museum"] .project-story-item { position: static; min-width: 0; }
+.project-shell[data-project-id="union-square-museum"] :is(.project-story-frame--union-sketches,.project-story-frame--union-archives,.project-story-frame--union-glass,.project-story-frame--union-network) .project-story-item { width: 100%; align-self: start; }
+.project-shell[data-project-id="union-square-museum"] .project-story-item img { width: 100%; height: auto; max-height: none; }
+.project-shell[data-project-id="union-square-museum"] .project-story-item-label {
+  margin-top: 14px;
+  font: 400 var(--type-copy)/1.45 var(--font-copy);
+  text-align: left;
+  white-space: pre-line;
+}
+@media (max-width: 768px) {
+  .project-shell[data-project-id="union-square-museum"] :is(.project-story-frame--union-sketches,.project-story-frame--union-archives) .project-story-board {
+    grid-template-columns: minmax(0,1fr);
+    width: min(100%, 440px);
+  }
+  .project-shell[data-project-id="union-square-museum"] .project-story-frame--union-site-models .project-story-board { width: 92%; }
+  .project-story-frame--union-site-models .project-story-item:last-child { width: 94%; }
+}
+
+/* Keep caption space reserved while hovering. */
+@media screen and (hover: hover) {
+  .project-story-item > .project-story-item-label { opacity: 0; }
+  .project-story-item:hover > .project-story-item-label,
+  .project-story-item:has(:focus-visible) > .project-story-item-label { opacity: 1; }
+}
+@media screen and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project-story-item > .project-story-item-label { transition: opacity 140ms ease; }
+}
+
+.project-shell[data-project-id="union-square-museum"] .project-story-item--archive-interior img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+
+.project-shell[data-project-id="union-square-museum"] .project-story-text .story-heading {
+  font: 700 var(--type-copy)/1.45 var(--font-copy);
+  letter-spacing: normal;
+  text-transform: none;
+  margin: 0 0 1em;
+}
+.institution-timeline { width: min(76%, 920px); margin-inline: auto; }
+.project-shell .institution-timeline img { display:block; width:100%; height:auto; max-height:none; }
+.institution-hours { display: none; }
+@media (max-width: 900px) {
+  .institution-timeline { width: 92%; }
+  .institution-hours { display: flex; justify-content: space-between; flex-wrap:wrap; gap:1em; margin: 1.5em 0 0; }
+  .institution-hours dt { font-weight:700; }
+  .institution-hours dd { margin:0; }
+}
+
+
+.drawing-sheet { display:block; position:relative; width:min(100%,1580px); margin-inline:auto; }
+.project-shell .drawing-sheet > img { display:block; width:100%; height:auto; max-height:none; }
+.drawing-measures { display:flex; align-items:center; justify-content:flex-end; gap:40px; margin:20px 0 0; transform:translateX(-16px); color:black; pointer-events:none; }
+.drawing-measures svg { width:24px; height:24px; flex:none; }
+.drawing-scale { position:relative; display:block; height:26px; font:400 12px/1.2 'Arial Narrow',Arial,sans-serif; }
+.drawing-scale span { position:absolute; transform:translateX(-50%); white-space:nowrap; }
+.drawing-scale span:nth-child(1) { left:6.25%; }
+.drawing-scale span:nth-child(2) { left:18.75%; }
+.drawing-scale span:nth-child(3) { left:37.5%; }
+.drawing-scale span:nth-child(4) { left:62.5%; }
+.drawing-scale span:nth-child(5) { left:100%; }
+.drawing-scale::after {
+  content:""; position:absolute; inset:auto 0 0; height:8px; background:currentColor;
+  clip-path:polygon(0 50%,6.25% 50%,6.25% 0,18.75% 0,18.75% 50%,37.5% 50%,37.5% 0,62.5% 0,62.5% 50%,100% 50%,100% 100%,62.5% 100%,62.5% 50%,37.5% 50%,37.5% 100%,18.75% 100%,18.75% 50%,6.25% 50%,6.25% 100%,0 100%);
+}
+/* Cover only the embedded key in the original detail's white margin. */
+.drawing-sheet--detail > img { clip-path:polygon(0 0,100% 0,100% 97.8%,84% 97.8%,84% 100%,0 100%); }
+
+.archive-controls { grid-column:1/-1; display:flex; justify-content:center; gap:clamp(9px,2.4vw,36px); flex-wrap:wrap; }
+.archive-controls button { appearance:none; background:none; color:inherit; border:0; padding:10px 0; font:400 var(--type-copy)/1.25 var(--font-copy); }
+.archive-controls button[aria-pressed=true], .archive-controls button:focus-visible { text-decoration:underline; text-underline-offset:5px; }
+.project-story-frame--union-archives .project-story-item[hidden] { display:none !important; }
+.project-story-frame--union-archives :is(.project-story-item--drawing-1,.project-story-item--drawing-2,.project-story-item--drawing-3) { grid-column:1/-1; }
+.archive-sites[hidden] { display:none; }
+.archive-sites { margin-top:calc(6px - var(--museum-gap)); }
+.archive-sites button { text-transform:none; }
+@media (max-width: 768px) {
+  .project-shell[data-project-id="union-square-museum"] .project-story-frame--union-archives .project-story-board:has(.archive-sites:not([hidden])) { width:100%; }
+  .archive-sites { column-gap:12px; row-gap:0; }
+  .archive-sites button { font-size:12px; }
+}
+.project-shell[data-project-id="union-square-museum"] .project-story-item--drawing-0 img { aspect-ratio: 1360/1856; object-fit:contain; }
+body[data-page] main h1:not(.minimal-landing-copy), body[data-page] main .project-editorial-text h1 {
+  font-family:"Unbounded", Arial, sans-serif !important;
+  font-weight:760 !important;
+  text-transform:uppercase;
+  letter-spacing:-.035em !important;
+  word-spacing:.04em;
+  overflow-wrap:anywhere;
+}
+
+@media(min-width:769px) {
+  .project-shell[data-project-id="union-square-museum"] .project-story-frame--union-archives .project-story-board:has(.project-story-item--drawing-3:not([hidden])) {
+    grid-template-columns:repeat(12,minmax(0,1fr));
+    column-gap:calc(var(--museum-gap) / 3);
+  }
+  .project-shell[data-project-id="union-square-museum"] .project-story-frame--union-archives .project-story-item--drawing-3 { grid-column:span 5; align-self:center; }
+  .project-story-frame--union-archives .project-story-item--drawing-3 + .project-story-item--drawing-3 { grid-column:span 7 !important; }
+  .project-story-frame--union-archives .project-story-item--archive-interior { grid-column:span 4; }
+  .project-story-frame--union-archives .project-story-board:not(:has(.project-story-item--drawing-3:not([hidden]))) .project-story-item--archive-interior { grid-column:auto; }
+}
+
+.project-shell[data-project-id="union-square-museum"] .project-story-frame--union-archives .project-story-item--drawing-3 + .project-story-item--drawing-3 { width:85%; justify-self:center; }
+
+/* Mask only the original graphic key below the drawing boundary. */
+.project-story-frame--union-archives .drawing-sheet > img {
+  clip-path:polygon(0 0,100% 0,100% 95.9%,81% 95.9%,81% 100%,0 100%);
+}
+.project-story-frame--union-archives .drawing-measures { margin-top:4px; }
+
+/* Reuse the same native marks without changing the existing drawing frames. */
+.sheet-key { position:absolute; display:block; pointer-events:none; z-index:2; }
+.sheet-key .drawing-measures { margin:0; }
+.pool-plans .pool-scale { clip-path:none; overflow:visible; display:flex; flex-direction:column; justify-content:flex-end; }
+.pool-scale .drawing-measures { margin:0; }
+.pool-plans .pool-key { margin-top:max(36px,calc(var(--pool-width) * .041 + 4px)); }
+.selected-image-card:has(.sheet-key) .selected-drawing-meta { top:calc(100% + 42px); }
+.project-shell .project-story-frame--borinquen-section { width:100%; padding:clamp(52px,6vw,104px) var(--grid-edge); min-height:0; }
+.project-shell .project-story-frame--borinquen-section img { width:min(100%,1480px); height:auto; max-height:none; }
+.project-shell .project-story-frame--borinquen-section img:is([src*="bor-pool"],[src*="bor-kitchen"]) {width:min(100%,710px,78svh);}
+@media(max-width:600px){
+  .drawing-measures {gap:24px;}
+  .sheet-key .drawing-scale { font-size:11px; }
+  .pool-plans .pool-scale { margin-bottom:-16px; }
+}
+
+/* Keep the entourage neutral and clip the embedded sheet edges in both views. */
+img:is([src*="bor-full.webp"],[src*="bor-exercise.webp"],[src*="bor-pool.webp"],[src*="bor-dining.webp"],[src*="bor-kitchen.webp"]) {
+  filter: grayscale(100%);
+  border: 0;
+  box-shadow: none;
+  clip-path: inset(calc(0.15% + 1px));
+}
+
+/* Museum drawing tones, independent of the native scales. */
+.project-shell[data-project-id="union-square-museum"] img[src*="site-plan-light.webp"] {
+  filter: url("#mcny-site");
+}
+.project-shell[data-project-id="union-square-museum"] img:is([src*="plan-one-studio.webp"], [src*="plan-two-studio.webp"], [src*="plan-three-studio.webp"], [src*="transverse-section-studio.webp"], [src*="longitudinal-section-studio.webp"]) {
+  filter: url("#mcny-linework");
+}
+
+/* Wood Street section, including its Index and enlarged views. */
+img:is([src$="/short-section.png"], [src*="wood-street-pool-short-section-"]) {
+  filter: url("#wood-lap-water");
+}
+.project-story-frame--wood-pool-section-large img[src$="/short-section.png"] {
+  max-width: min(100%, 190.6667vh, 2123.33px);
+}
+
+/* Fade scan paper into the page, retaining the original pen marks. */
+img[src*="/sketch-studies/mcny-"] { filter: brightness(1.1); }
+
+/* Borinquen site overview and section tones. */
+.project-shell .project-story-frame--borinquen-site {
+  padding: clamp(48px, 6vw, 104px) var(--grid-edge);
+  min-height: 0;
+}
+.project-shell .project-story-frame--borinquen-site img {
+  width: min(100%, 94svh, 1200px);
+  height: auto;
+  max-height: none;
+  clip-path: inset(0.85%);
+}
+img[src*="/bor-full.webp"] { filter: grayscale(1) url("#bor-long"); }
+img[src*="/bor-pool.webp"] { filter: grayscale(1) url("#bor-water"); }
+
+/* Overlay the roof contours in the same grid cell as the square site plan. */
+.project-lightbox-figure:has(> img[src$="/bor-site.webp"]) {
+  display: grid;
+  justify-items: center;
+}
+:is(.project-story-frame--borinquen-site, .project-lightbox-figure) > img[src$="/bor-site.webp"],
+:is(.project-story-frame--borinquen-site, .project-lightbox-figure:has(> img[src$="/bor-site.webp"]))::after {
+  grid-area: 1 / 1;
+}
+:is(.project-story-frame--borinquen-site, .project-lightbox-figure:has(> img[src$="/bor-site.webp"]))::after {
+  content: "";
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  background: center / contain no-repeat url("../images/Projects/Borinquen%20Healing%20Center/bor-roofs.svg?v=6");
+}
+
+/* Borinquen sections. Projected shadows share the image grid cell at both zoom levels. */
+:is(.project-story-frame--borinquen-section, .project-lightbox-figure):has(> img[src$="/bor-exercise.webp"]) {
+  --section-shadow: url("../images/Projects/Borinquen%20Healing%20Center/bor-exercise-shade.svg?v=2");
+}
+:is(.project-story-frame--borinquen-section, .project-lightbox-figure):has(> img[src$="/bor-dining.webp"]) {
+  --section-shadow: url("../images/Projects/Borinquen%20Healing%20Center/bor-dining-shade.svg?v=2");
+}
+:is(.project-story-frame--borinquen-section, .project-lightbox-figure):has(> img[src$="/bor-pool.webp"]) {
+  --section-shadow: url("../images/Projects/Borinquen%20Healing%20Center/bor-pool-shade.svg?v=2");
+}
+:is(.project-story-frame--borinquen-section, .project-lightbox-figure):has(> img[src$="/bor-kitchen.webp"]) {
+  --section-shadow: url("../images/Projects/Borinquen%20Healing%20Center/bor-kitchen-shade.svg?v=2");
+}
+:is(.project-story-frame--borinquen-section, .project-lightbox-figure):has(> img:is([src$="/bor-exercise.webp"], [src$="/bor-dining.webp"], [src$="/bor-pool.webp"], [src$="/bor-kitchen.webp"])) {
+  display: grid;
+  justify-items: center;
+  & > img, &::after { grid-area: 1 / 1; }
+  &::after {
+    content: "";
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    background: center / contain no-repeat var(--section-shadow);
+  }
+}
+
+.project-data .critic-profile {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: #0005;
+}
+.project-data .critic-profile:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+
+/* Only show a hover image when the device can hover and the image is ready. */
+.project-thumb .work-hover { display: contents; }
+.project-card .project-thumb:has(.work-hover img:not(.is-loaded)) .project-thumb-image--base { opacity: 1; }
+.project-card .work-hover img:not(.is-loaded) { opacity: 0; }
+@media (hover: none), (pointer: coarse) {
+  .project-card .project-thumb .project-thumb-image--base { opacity: 1; }
+  .project-card .project-thumb .work-hover { display: none; }
+}

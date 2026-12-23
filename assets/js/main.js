@@ -12,6 +12,9 @@
   const selectedCollectionOrder = ["drawings", "models", "photography", "sketchbook", "renderings"];
   const showSelectedSection = true;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const catalogueProjects = [...projects, ...archivedProjects.filter(p => p.showInWorkCatalogue)];
+  const allWorkProjects = window.portfolioWorkList(catalogueProjects);
+  const archiveWorkProjects = window.portfolioWorkList(catalogueProjects, true);
   const workCategoryOrder = ["Academic", "Professional"];
   const recruiterKeywords = [
     "Andrew Wheat",
@@ -183,7 +186,8 @@
         { key: "enfield-food-pantry-chapel-longitudinal-section", row: 115, col: 6, span: 19, offset: "0px", max: "1350px", align: "end" },
         { key: "hunters-point-long-site-section", row: 128, col: 1, span: 23, offset: "0px", max: "1660px", align: "start" },
         { key: "enfield-food-pantry-main-building-longitudinal-section", row: 140, col: 3, span: 21, offset: "0px", max: "1520px", align: "end" },
-        { key: "wood-street-pool-long-elevation", row: 152, col: 1, span: 23, offset: "0px", max: "1660px", align: "start" }
+        { key: "wood-street-pool-long-elevation", row: 152, col: 1, span: 23, offset: "0px", max: "1660px", align: "start" },
+        { key: "union-square-transverse", row: 171, col: 4, span: 20, offset: "0px", max: "1460px", align: "end" }
       ],
       models: [
         {
@@ -246,7 +250,8 @@
           max: "860px",
           align: "end"
         },
-        { key: "hero-2", row: 207, col: 2, span: 12, offset: "0px", max: "860px", align: "start" }
+        { key: "hero-2", row: 207, col: 2, span: 12, offset: "0px", max: "860px", align: "start" },
+        { key: "union-square-section-model", row: 225, col: 13, span: 12, offset: "0px", max: "860px", align: "end" }
       ],
       photography: [
         { key: "img-2793-2", row: 1, col: 2, span: 18, offset: "0px", max: "1240px", align: "start" },
@@ -262,22 +267,17 @@
         { key: "img-1590", row: 164, col: 1, span: 17, offset: "0px", max: "1180px", align: "start" }
       ],
       sketchbook: [
-        { key: "img-9544", row: 1, col: 1, span: 16, offset: "0px", max: "1080px", align: "start" },
-        { key: "img-9546", row: 12, col: 17, span: 8, offset: "0px", max: "680px", align: "end" },
-        { key: "img-9680", row: 27, col: 2, span: 13, offset: "0px", max: "920px", align: "start" },
-        {
-          key: "img-9554",
-          row: 38,
-          col: 15,
-          span: 10,
-          offset: "0px",
-          max: "780px",
-          align: "end"
-        },
-        { key: "img-9682", row: 52, col: 1, span: 15, offset: "0px", max: "1020px", align: "start" },
-        { key: "img-9683", row: 65, col: 12, span: 13, offset: "0px", max: "920px", align: "end" },
-        { key: "img-9684", row: 82, col: 2, span: 14, offset: "0px", max: "980px", align: "start" },
-        { key: "img-9686", row: 95, col: 15, span: 10, offset: "0px", max: "760px", align: "end" }
+        { key: "mcny-hall", row: 1, col: 2, span: 9, offset: "0px", max: "610px", align: "start" },
+        { key: "mcny-spine", row: 5, col: 12, span: 13, offset: "0px", max: "920px", align: "end" },
+        { key: "mcny-park-path", row: 16, col: 16, span: 9, offset: "0px", max: "610px", align: "end" },
+        { key: "img-9544", row: 19, col: 1, span: 14, offset: "0px", max: "1080px", align: "start" },
+        { key: "img-9546", row: 33, col: 17, span: 8, offset: "0px", max: "680px", align: "end" },
+        { key: "img-9680", row: 48, col: 2, span: 13, offset: "0px", max: "920px", align: "start" },
+        { key: "img-9554", row: 59, col: 15, span: 10, offset: "0px", max: "780px", align: "end" },
+        { key: "img-9682", row: 73, col: 1, span: 15, offset: "0px", max: "1020px", align: "start" },
+        { key: "img-9683", row: 86, col: 12, span: 13, offset: "0px", max: "920px", align: "end" },
+        { key: "img-9684", row: 103, col: 2, span: 14, offset: "0px", max: "980px", align: "start" },
+        { key: "img-9686", row: 116, col: 15, span: 10, offset: "0px", max: "760px", align: "end" }
       ],
       renderings: [
         {
@@ -422,7 +422,7 @@
                 alt="${escapeHtml(itemDescription)} by Andrew Wheat"
                 width="${Number(item.width) || 1}"
                 height="${Number(item.height) || 1}"
-                loading="${index < 3 ? "eager" : "lazy"}"
+                ${index === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'}
                 decoding="async"
               >
               ${
@@ -504,7 +504,8 @@
         cleanPath = projectUrl(id);
         url.searchParams.delete("id");
       } else {
-        cleanPath = "/work/";
+        cleanPath = id ? "/project/not-found/" : "/work/";
+        url.searchParams.delete("id");
       }
     }
 
@@ -560,7 +561,7 @@
       keywords: ["produce stand", "material reuse", "assembly", "disassembly", "public exchange", "community food infrastructure"]
     },
     "borinquen-healing-center": {
-      title: "Borinquen Healing Center | Andrew Wheat",
+      title: "Borinquen Center | Andrew Wheat",
       description: "Architecture project by Andrew Wheat focused on care, recovery, public space, material atmosphere, and community health.",
       keywords: ["care", "recovery", "public space", "material atmosphere", "community health"]
     },
@@ -611,7 +612,7 @@
       lines[variant] || lines.grid,
       "</g>",
       showTitle
-        ? '<text x="16" y="116" font-family="Inter Portfolio, Inter, Arial, sans-serif" font-weight="700" font-size="8" fill="currentColor">'
+        ? '<text x="16" y="116" font-weight="700" font-size="8" fill="currentColor">'
         : "",
       showTitle ? title : "",
       showTitle ? "</text>" : "",
@@ -972,92 +973,6 @@
     window.setTimeout(removeIntro, reduceMotion ? 1600 : 3700);
   }
 
-  function initEmailCompose() {
-    const compose = document.querySelector("[data-email-compose]");
-    const openButton = document.querySelector("[data-email-compose-open]");
-    const closeButton = document.querySelector("[data-email-compose-close]");
-    const form = document.querySelector("[data-email-compose-form]");
-    const status = document.querySelector("[data-email-compose-status]");
-    if (!compose || !openButton || !form) return;
-
-    const openCompose = () => {
-      compose.classList.add("is-open");
-      compose.setAttribute("aria-hidden", "false");
-      window.setTimeout(() => {
-        compose.querySelector("input, textarea, button")?.focus();
-      }, 0);
-    };
-
-    const closeCompose = () => {
-      compose.classList.remove("is-open");
-      compose.setAttribute("aria-hidden", "true");
-      openButton.focus();
-    };
-
-    const setStatus = (message) => {
-      if (status) status.textContent = message;
-    };
-
-    openButton.addEventListener("click", openCompose);
-    closeButton?.addEventListener("click", closeCompose);
-
-    compose.addEventListener("click", (event) => {
-      if (event.target === compose) closeCompose();
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && compose.classList.contains("is-open")) {
-        closeCompose();
-      }
-    });
-
-    form.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      const data = new FormData(form);
-      const from = String(data.get("from") || "").trim();
-      const subject = String(data.get("subject") || "").trim();
-      const message = String(data.get("message") || "").trim();
-      const recipient = ["ajw288", "cornell.edu"].join("@");
-      const submitButton = form.querySelector('button[type="submit"]');
-
-      if (!from || !subject || !message) {
-        setStatus("Please fill out each field.");
-        return;
-      }
-
-      setStatus("Sending...");
-      if (submitButton) submitButton.disabled = true;
-
-      try {
-        const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`, {
-          method: "POST",
-          headers: {
-            "Accept": "application/json",
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            name: from,
-            email: from,
-            subject,
-            message,
-            _subject: subject,
-            _template: "box",
-            _captcha: "false"
-          })
-        });
-
-        if (!response.ok) throw new Error("Email request failed.");
-        setStatus("Sent.");
-        form.reset();
-        window.setTimeout(closeCompose, 900);
-      } catch (error) {
-        setStatus("Could not send. Please try again.");
-      } finally {
-        if (submitButton) submitButton.disabled = false;
-      }
-    });
-  }
-
   function renderHalftoneTitle() {
     const titles = Array.from(document.querySelectorAll("[data-halftone-title]"));
     titles.forEach((title) => {
@@ -1268,7 +1183,7 @@
       const computed = window.getComputedStyle(element);
       const fontSize = Number.parseFloat(computed.fontSize) || 96;
       const fontWeight = computed.fontWeight || "700";
-      const fontFamily = computed.fontFamily || "Arial, Helvetica, sans-serif";
+      const fontFamily = computed.fontFamily || "Helvetica, Helvetica Neue, Arial, sans-serif";
       const fontStyle = computed.fontStyle || "normal";
       const canvas = measureRenderedText.canvas || (measureRenderedText.canvas = document.createElement("canvas"));
       const context = canvas.getContext("2d");
@@ -1324,7 +1239,7 @@
       const computed = window.getComputedStyle(title);
       const fontSize = Number.parseFloat(computed.fontSize) || 96;
       const fontWeight = computed.fontWeight || "700";
-      const fontFamily = computed.fontFamily || "Arial, Helvetica, sans-serif";
+      const fontFamily = computed.fontFamily || "Helvetica, Helvetica Neue, Arial, sans-serif";
       const fontStyle = computed.fontStyle || "normal";
       const canvas = document.createElement("canvas");
       const context = canvas.getContext("2d", { willReadFrequently: true });
@@ -1920,18 +1835,12 @@
     }
     catalogue.dataset.collection = "work";
     const filter = document.querySelector("[data-category-filter]");
-    const catalogueProjects = [
-      ...projects,
-      ...archivedProjects.filter((project) => project.showInWorkCatalogue)
-    ];
-    const visibleWorkProjects = catalogueProjects.filter((project) => !project.workArchiveOnly);
-    const archiveWorkProjects = catalogueProjects.filter((project) => project.workArchiveOnly);
     const categoryForProject = (project) =>
       workCategoryOrder.includes(project.workCategory) ? project.workCategory : "Academic";
     const categoryEntries = workCategoryOrder
       .map((category) => [
         category,
-        visibleWorkProjects.filter((project) => categoryForProject(project) === category)
+        allWorkProjects.filter((project) => categoryForProject(project) === category)
       ]);
     const categoryLookup = new Map(categoryEntries);
     const populatedCategories = categoryEntries
@@ -1956,18 +1865,18 @@
         (archiveWorkProjects.length ? '<option value="archive">Archive</option>' : "");
     }
 
+    if (filter) filter.value = activeCategory;
+
     function draw() {
       activeCategory = filter?.value || activeCategory || "all";
       const visible =
         activeCategory === "archive"
           ? archiveWorkProjects
           : activeCategory === "all"
-            ? visibleWorkProjects
+            ? allWorkProjects
             : categoryLookup.get(activeCategory) || [];
 
-      const fadeOrder = workFadeOrder(visible);
-      catalogue.innerHTML = visible.map((project, index) => projectCard(project, index, fadeOrder)).join("");
-      initImageSkeletons();
+      catalogue.innerHTML = visible.map((project, index) => projectCard(project, index, activeView === "grid")).join("");
       updateCategoryButtons();
     }
 
@@ -2047,12 +1956,29 @@
     });
 
     renderCategoryMarquee();
+    setView(params.get("view") || mobileDefaultView, { skipUrl: true });
     draw();
-    const initialView = params.get("view") || mobileDefaultView;
-    setView(initialView, { skipUrl: true });
   }
 
-  function projectCard(project, index) {
+  function workImage(project, raw, kind, first = false) {
+    const path = optimizedSrc(raw);
+    const src = escapeHtml(encodeURI(path));
+    const spec = window.PORTFOLIO_CARDS?.[path.slice(1)];
+    const size = spec ? ` width="${spec.w}" height="${spec.h}"` : imageDimensionAttrs(raw);
+    const ratio = spec ? ` style="aspect-ratio:${spec.w}/${spec.h}"` : "";
+    const sizes = kind === "list" ? "(max-width: 900px) min(900px, calc(200vw - 64px)), 816px" : "(max-width: 900px) calc(100vw - 48px), min(816px, calc(46.4vw - 36px))";
+    const candidates = spec ? `srcset="${spec.set}" sizes="${sizes}"` : "";
+    const loading = first ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
+    const alt = kind === "base" ? escapeHtml(projectImageAlt(project, raw, project.workImageAlt || project.title)) : "";
+    if (kind === "alt") {
+      return `<picture class="work-hover"><source media="(hover: hover) and (pointer: fine)" ${candidates || `srcset="${src}"`}>
+        <img class="project-thumb-image project-thumb-image--alt" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt=""${size} loading="lazy" decoding="async" data-image-skeleton></picture>`;
+    }
+    const cls = kind === "base" ? ' class="project-thumb-image project-thumb-image--base"' : "";
+    return `<img${cls} ${candidates} src="${src}" alt="${alt}"${size}${ratio} ${loading} decoding="async" data-image-skeleton>`;
+  }
+
+  function projectCard(project, index, activeGrid) {
     const projectNumber = index + 1;
     const thumbnail = project.workThumbnail || project.thumbnail;
     const thumbnailAlt =
@@ -2063,13 +1989,13 @@
         <figure class="project-thumb">
           ${
             thumbnail
-              ? `${projectImage(project, thumbnail, project.workImageAlt || project.title, "project-thumb-image project-thumb-image--base")}
-                ${projectImage(project, thumbnailAlt, "", "project-thumb-image project-thumb-image--alt").replace('loading="lazy"', 'loading="eager"')}`
+              ? `${workImage(project, thumbnail, "base", index === 0 && activeGrid)}
+                ${workImage(project, thumbnailAlt, "alt")}`
               : planSvg(project, project.shape)
           }
         </figure>
         <figure class="project-thumb-list">
-          ${listThumbnail ? projectImage(project, listThumbnail, "") : planSvg(project, project.shape)}
+          ${listThumbnail ? workImage(project, listThumbnail, "list", index === 0 && !activeGrid) : planSvg(project, project.shape)}
         </figure>
         <div class="project-card-text">
           <span class="project-number">${String(projectNumber).padStart(2, "0")}</span>
@@ -2095,7 +2021,8 @@
       copy.removeAttribute("data-project-label");
       copy.setAttribute("alt", "");
       copy.setAttribute("aria-hidden", "true");
-      copy.removeAttribute("loading");
+      copy.loading = "lazy";
+      copy.fetchPriority = "low";
       return copy;
     };
     track.prepend(clone(slides[slides.length - 1]));
@@ -2304,6 +2231,13 @@
     root.dataset.projectId = project.id;
     if (Array.isArray(project.story) && project.story.length) {
       root.innerHTML = projectEditorialDetail(project);
+      const sheet = root.querySelector("[data-hp-sheet]");
+      if (sheet) {
+        const map = sheet.querySelector(".hp-map img");
+        const revealKey = () => sheet.style.setProperty("--hp-sheet", `url("${sheet.dataset.hpSheet}")`);
+        if (map.complete && map.naturalWidth) revealKey();
+        else map.addEventListener("load", revealKey, { once: true });
+      }
       root.classList.remove("is-loading-text");
       return;
     }
@@ -2364,7 +2298,7 @@
     return `
       <section class="project-editorial-hero reveal">
         <figure class="project-editorial-cover">
-          ${openingImage ? projectImage(project, openingImage, project.overviewImageAlt || `${project.title} opening image`) : planSvg(project, project.shape)}
+          ${openingImage ? projectImage(project, openingImage, project.overviewImageAlt || `${project.title} opening image`, "", "", true) : planSvg(project, project.shape)}
         </figure>
         <div class="project-editorial-text">
           <h1>${escapeHtml(project.title)}</h1>
@@ -2398,11 +2332,11 @@
   }
 
   function projectNavigation(project) {
-    if (projects.length < 2) return "";
-    const index = projects.findIndex((item) => item.id === project.id);
-    if (index < 0) return "";
-    const previous = projects[(index - 1 + projects.length) % projects.length];
-    const next = projects[(index + 1) % projects.length];
+    const sequence = project.workArchiveOnly ? archiveWorkProjects : allWorkProjects;
+    const index = sequence.findIndex(item => item.id === project.id);
+    if (index < 0 || sequence.length < 2) return "";
+    const previous = sequence[(index + sequence.length - 1) % sequence.length];
+    const next = sequence[(index + 1) % sequence.length];
 
     return `
       <nav class="project-page-nav" aria-label="Project navigation">
@@ -2460,15 +2394,7 @@
           .map((group) => (Array.isArray(group) ? group.filter(Boolean) : []))
           .filter((group) => group.length)
       : [];
-    const category = project.workCategory || "Academic";
-    const focus = String(project.type || "")
-      .split("/")
-      .map((item) => item.trim())
-      .filter((item) => item && item.toLowerCase() !== category.toLowerCase())
-      .join(" / ");
     const overview = [
-      ["Type", category],
-      ["Focus", focus],
       ["Year", project.year],
       ["Location", project.location]
     ].filter((item) => item[1]);
@@ -2498,7 +2424,10 @@
           .map(
             ([label, value, emphasized]) =>
               `<div class="project-data-row"><dt>${escapeHtml(label)}</dt><dd>${
-                emphasized ? `<em>${escapeHtml(value)}</em>` : escapeHtml(value)
+                emphasized ? `<em>${escapeHtml(value)}</em>`
+                  : label === "Critic" || label === "Critics"
+                    ? window.criticProfileLinks(project, value, escapeHtml)
+                    : escapeHtml(value)
               }</dd></div>`
           )
           .join("")}</dl>`
@@ -2517,7 +2446,7 @@
       if (pattern.test(value)) return [label, value.replace(pattern, "")];
     }
     const labeled = value.match(/^([^:]+):\s*(.+)$/);
-    if (labeled) return [labeled[1].replace(/s$/i, ""), labeled[2]];
+    if (labeled) return [labeled[1] === "Critics" ? "Critics" : labeled[1].replace(/s$/i, ""), labeled[2]];
     return [index === 0 ? "Context" : "Detail", value];
   }
 
@@ -2540,6 +2469,7 @@
 
   function projectCritics(project) {
     const names = peopleList(project.professors);
+    if (project.id === "union-square-museum") return names;
     const normalizedNames = names.map((name) => name.toLowerCase());
     const pairedCritics = [
       normalizedNames.findIndex((name) => name.includes("marta") && name.includes("wisniewska")),
@@ -2586,9 +2516,8 @@
     "hunters-drawing-oversize",
     "wood-pool-board",
     "wood-pool-site-plan",
-    "wood-pool-floor-plans",
+
     "wood-pool-section-wide",
-    "wood-pool-detail-pair",
     "wood-pool-elevation-large",
     "wood-pool-mech-system",
     "enfield-site-drawing",
@@ -2717,7 +2646,17 @@
 
   function projectStoryFrame(project, image, index) {
     const layout = image.layout || "image";
-    const media = layout === "hunters-context-animation"
+    const media = layout === "union-thesis"
+      ? unionThesis(image)
+      : layout === "union-hours"
+      ? `<div class="institution-timeline">${projectMedia(project, image.src, image.caption)}<dl class="institution-hours"><div><dt>Museum</dt><dd>7 am – 11 pm</dd></div><div><dt>Archives</dt><dd>3 pm – 9 am</dd></div></dl></div>`
+      : layout === "union-axon"
+      ? unionAxon(project, image)
+      : layout === "wood-pool-floor-plans"
+      ? woodPoolPlans(project, image)
+      : layout === "union-plans"
+      ? unionPlans(project, image)
+      : layout === "hunters-context-animation"
       ? huntersPointAnimation(project)
       : layout === "hunters-native-parti"
       ? huntersNativeParti(project, image)
@@ -2762,6 +2701,115 @@
     `;
   }
 
+  function unionThesis(image) {
+    // The two diagrams share a section line and preserve the proportions of the siting study.
+    const citySection = (description, shapes) => `
+      <svg viewBox="50 75 850 390" role="img" aria-label="${escapeHtml(description)}">
+        <g fill="none" stroke="currentColor" stroke-width="3">
+          <path d="M89 318H861" stroke-width="8"/>
+          ${shapes}
+        </g>
+      </svg>`;
+    return `<div class="union-thesis">
+      <p>${escapeHtml(image.statement)}</p>
+      <div class="union-parti">
+        ${citySection("The museum above the living city, with infrastructure below ground.", `
+          <path d="M183 318V113H765V318" stroke-dasharray="11 8"/>
+          <path d="M183 216V113H765V216Z"/>
+          <path d="M183 318V421H765V318" stroke-width="8" stroke-linejoin="round"/>
+          <text x="474" y="184">museum of the city</text>
+          <text x="474" y="274">living city</text>
+          <text x="474" y="389">infrastructural city</text>`)}
+        ${citySection("The museum extends below the street to meet the infrastructure of the city.", `
+          <path d="M183 216V113H765V216 M310 216H382V318" stroke-dasharray="11 8"/>
+          <path d="M183 318V216H310V318 H510 V113H638V216H765V421H183Z" fill="white" stroke="none"/>
+          <path d="M183 318V216H310V318H510V113H638V216H765V318"/>
+          <path d="M183 318V216H310V318H510 M183 318V421H765V318" stroke-width="8" stroke-linejoin="round"/>
+          <text x="350" y="176">living city</text>
+          <text x="627" y="254">museum of</text>
+          <text x="627" y="302">the city</text>
+          <text x="415" y="389">infrastructural city</text>`)}
+      </div>
+    </div>`;
+  }
+
+
+  function unionAxon(project, image) {
+    return `<div class="union-axon">
+      ${projectMedia(project, image.src, image.caption)}
+      <div>${image.notes.map(([title, text]) =>
+        `<section><h2>${escapeHtml(title)}</h2><p>${escapeHtml(text)}</p></section>`
+      ).join("")}</div>
+    </div>`;
+  }
+
+  function woodPoolPlans(project, image) {
+    // Keep section references 1–9 reserved, including rooms outside these cuts.
+    const spaces = {
+      2: "Cafe lounge", 3: "Cafe", 5: "Spectator lounge", 6: "Open-air corridor",
+      7: "Open showers", 8: "Lap pool", 10: "Paddling pool", 11: "Pump room",
+      12: "Changing rooms", 13: "Open lockers", 14: "Shower rooms", 15: "WC",
+      16: "Courtyard", 17: "Light well", 18: "Lobby", 19: "Check-in",
+      20: "Corridor seating", 21: "Mechanical", 22: "Preparation", 23: "Storage",
+      24: "Loading bay", 25: "Meeting room", 26: "Director’s office", 27: "Kitchen",
+      28: "Office", 29: "Outdoor spectator seating", 30: "Gym lockers and changing rooms", 31: "Gym"
+    };
+    // Register each export to the ground floor's grid. Marks are in sheet coordinates:
+    // room number, centre x/y, original lettering bounds and optional rotation.
+    const sheets = [
+      { width: 540, height: 720, x: 85.7, y: -6.15, scale: 0.898,
+        marks: [[7,294,303,21,4,-15],[8,343,408,14,5,-15],[10,391,593,20,5,-15],
+          [11,239,580,16,5,-15],[12,294,222,22,4,-15],[13,336,231,12,7,-15],
+          [14,312,170,20,5,-15],[15,250,187,19,5,-15],[16,190,280,16,7],[17,365,173,15,5,-15]] },
+      { width: 650, height: 666.25, x: 0, y: 0, scale: 1,
+        marks: [[2,185,327],[3,183,360,21,8],[6,352,262,34,15,-15],[8,395,362],[10,438,523],
+          [15,176,291,12,7],[18,180,76,22,8],[19,223,82,32,7],[20,222,248,58,8,-90],
+          [21,333,189,21,8,-15],[22,187,401,20,7],[23,190,514,34,15],[24,190,555,29,15]] },
+      { width: 650, height: 888.3333, x: 86.15, y: -1.9, scale: 0.75,
+        marks: [[5,352,346,68,10,-15],[15,130,406,14,8],[25,92,81,16,14],[26,127,72,33,16],
+          [27,163,76,23,8],[28,192,120,16,8],[28,192,152,22,8],[29,120,326,39,23],
+          [30,129,533,59,16],[31,146,660,18,9]] }
+    ];
+    return `<div class="union-plans pool-plans" role="radiogroup" aria-label="Wood Street Pool floor plans">
+      ${image.items.map((item, i) => {
+        const {width, height, x, y, scale, marks} = sheets[i];
+        const ids = [...new Set(marks.map(mark => mark[0]))].sort((a,b) => a-b);
+        const src = i === 2 ? "/assets/images/optimized/fp3-9d1f59fba7.webp" : optimizedSrc(project.imageBase + item.src);
+        return `<input type="radio" name="pool-level" id="pool-level-${i}" aria-controls="pool-plan-${i}"${i === 1 ? " checked" : ""}>
+          <label for="pool-level-${i}">${escapeHtml(item.label)}</label>
+          <div class="union-plan" id="pool-plan-${i}">
+            <div class="pool-drawing">
+              <img class="project-lightbox-trigger" loading="lazy" decoding="async" width="${width}" height="${height}" src="${encodeURI(src)}" alt="${escapeHtml(item.caption)}" tabindex="0" role="button" aria-label="Enlarge ${escapeHtml(item.caption)}"
+                style="left:${x/6.5}%;top:${y/6.4}%;width:${width*scale/6.5}% !important;aspect-ratio:${width}/${height}">
+              <svg viewBox="0 0 650 640" aria-hidden="true">
+                <g transform="translate(${x} ${y}) scale(${scale})">
+                  ${i === 0 ? '<g fill="#e6f2ff" style="mix-blend-mode:multiply"><path d="M266.5 331.7L365.3 305.2 415.1 490 316 516.6Z"/><circle cx="389.7" cy="590.5" r="47.8"/></g>' : ""}
+                  ${i === 1 ? '<rect transform="translate(336.5 203.25) rotate(-15)" x="-12" y="-6.5" width="24" height="13" fill="white"/>' : ""}
+                  ${marks.map(([id,cx,cy,w,h,angle=0]) => w ? `<rect transform="translate(${cx} ${cy}) rotate(${angle})" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" fill="${i===0 && (id===8 || id===10) ? '#e6f2ff' : 'white'}"/>` : "").join("")}
+                </g>
+              </svg>
+              ${marks.map(([id,cx,cy]) => `<span class="pool-number" aria-hidden="true" style="left:${(x+cx*scale)/6.5}%;top:${(y+cy*scale)/6.4}%">${id}</span>`).join("")}
+            </div>
+            <dl class="pool-key">${ids.map(id => `<div><dt>${id}</dt><dd>${spaces[id]}</dd></div>`).join("")}</dl>
+          </div>`;
+      }).join("")}
+      <div class="pool-scale" aria-label="Graphic scale in feet and north arrow"><img loading="lazy" decoding="async" src="${encodeURI(optimizedSrc(project.imageBase + image.items[1].src))}" alt="Scale in feet: 3, 9, 18, 30, 48. North is up."></div>
+    </div>`;
+  }
+
+  function unionPlans(project, image) {
+    return `<div class="union-plans" role="radiogroup" aria-label="Museum floor plans">
+      ${image.items.map((item, index) => `
+        <input type="radio" name="museum-level" id="museum-level-${index}" aria-controls="museum-plan-${index}"${index === 0 ? " checked" : ""}>
+        <label for="museum-level-${index}">${escapeHtml(item.label)}</label>
+        <div class="union-plan" id="museum-plan-${index}">
+          ${projectMedia(project, item.src, item.caption)}
+          <p>${escapeHtml(item.note)}</p>
+        </div>`).join("")}
+    </div>`;
+  }
+
+
   function huntersNativeParti(project, image) {
     const labels = [
       ["walls-title", "<strong>ARTICULATED WALLS</strong>"],
@@ -2793,37 +2841,41 @@
   }
 
   function huntersCompleteDiagram(project, image) {
-    const labels = [
-      ["industrial", "<strong>1. INDUSTRIAL PRODUCTION</strong><br>c. 1900s-1970s<br><br>Linear infrastructure<br>and heavy industry<br>organized by rail"],
-      ["rail", "Historic Rail Lines"], ["site", "Current Site"],
-      ["scattered", "<strong>2. SCATTERED CONSUMPTION</strong><br>c. 2000s-PRESENT<br><br>Rail removed, industry fragmented.<br>Consumption becomes dispersed and<br>people move across the neighborhood"],
-      ["retail", "Retail / Coffee / Services"], ["pedestrian", "Pedestrian Movement"],
-      ["interwoven", "<strong>3. INTERWOVEN PRODUCTION + LIVING</strong><br>FUTURE<br><br>Production, consumption,<br>and residence co-located within<br>a continuous spatial framework.<br>Movement no longer disperses<br>activity, but thickens it."],
-      ["nodes", "Nodes of Overlap"], ["connections", "Continuity + Connections"],
+    const stages = [
+      ["1. INDUSTRIAL PRODUCTION", "c. 1900s-1970s", "Linear infrastructure and heavy industry organized by rail",
+        ["Historic Rail Lines", 96, 158], ["Current Site", 96, 199.5]],
+      ["2. SCATTERED CONSUMPTION", "c. 2000s-PRESENT", "Rail removed, industry fragmented. Consumption becomes dispersed and people move across the neighborhood",
+        ["Retail / Coffee / Services", 94.8, 382], ["Pedestrian Movement", 94.8, 421.5]],
+      ["3. INTERWOVEN PRODUCTION + LIVING", "FUTURE", "Production, consumption, and residence co-located within a continuous spatial framework. Movement no longer disperses activity, but thickens it.",
+        ["Nodes of Overlap", 90.4, 607.5], ["Continuity + Connections", 90.4, 647.5]]
     ];
     const places = ["Typical Low-Rise Residential", "St. Mary Roman Catholic", "Hunters Point Com. Park", "Andrews Grove Playground", "Private Rooftop Parks", "Queens Public Library"];
-    const label = Object.fromEntries(labels);
-    const mobileMark = (kind, key) => `<div class="hunters-mobile-mark"><span class="hunters-mobile-swatch hunters-mobile-swatch--${kind}" aria-hidden="true"></span><span>${label[key]}</span></div>`;
-    return `<div class="hunters-complete-scroll"><div class="hunters-complete-board">
-      ${projectMedia(project, image.src, image.caption || project.title)}
-      ${labels.map(([key, html]) => `<div class="hunters-complete-label hunters-complete-label--${key}">${html}</div>`).join("")}
-      <div class="hunters-complete-right">
-        <div class="hunters-complete-places">${places.map((place, index) => `<div class="hunters-complete-place"><span>${escapeHtml(place)}</span><span class="hunters-complete-dot">${index + 1}</span></div>`).join("")}</div>
-        <div class="hunters-complete-metrics">
-          <div class="hunters-complete-metric"><strong>Surface Deviation From Mean Temp</strong><div class="hunters-complete-scale hunters-complete-scale--heat"></div><div class="hunters-complete-range"><span>&lt; - 8° C</span><span>&gt; 8° C</span></div></div>
-          <div class="hunters-complete-metric"><strong>Annualized Foot Traffic</strong><div class="hunters-complete-traffic-row"><span>Low</span><span class="hunters-complete-traffic-wedge" aria-hidden="true"></span><span>High</span></div></div>
-        </div>
-        <p class="hunters-complete-conclusion">High heat exposure coincides with sustained foot traffic, revealing a gap between environmental performance and urban activity. The project leverages this condition to introduce a shaded, productive corridor that improves comfort while supporting co-located use.</p>
+    // Read the original symbols directly from the 12:7 print, in 1296 x 756 sheet coordinates.
+    const source = escapeHtml(encodeURI(optimizedSrc(project.imageBase + image.src)));
+    const symbol = (x, y, w, h) => {
+      const size = `${129600 / w}% ${75600 / h}%`;
+      const position = `${100 * (x - w/2) / (1296-w)}% ${100 * (y - h/2) / (756-h)}%`;
+      return `<span aria-hidden="true" style="aspect-ratio:${w}/${h};background-size:${size};background-position:${position}"></span>`;
+    };
+    const mark = ([text, x, y]) => `<div class="hp-mark">${symbol(x,y,56,20)}<span>${escapeHtml(text)}</span></div>`;
+    return `<div class="project-story-board hp-context" data-hp-sheet="${source}">
+      <div class="hp-stages">
+        ${stages.map(([heading, date, text, ...marks]) => `<section>
+          <strong>${heading}</strong><div>${date}</div>
+          <p>${text}</p><div class="hp-marks">${marks.map(mark).join("")}</div>
+        </section>`).join("")}
       </div>
-    </div></div>
-    <div class="hunters-mobile-composition hunters-mobile-composition--complete">
-      <div class="hunters-mobile-art hunters-mobile-art--complete">${projectMedia(project, image.src, image.caption || project.title)}</div>
-      <div class="hunters-mobile-keys">
-        <section class="hunters-mobile-key"><p>${label.industrial}</p><div class="hunters-mobile-marks">${mobileMark("rail", "rail")}${mobileMark("site", "site")}</div></section>
-        <section class="hunters-mobile-key"><p>${label.scattered}</p><div class="hunters-mobile-marks">${mobileMark("retail", "retail")}${mobileMark("pedestrian", "pedestrian")}</div></section>
-        <section class="hunters-mobile-key"><p>${label.interwoven}</p><div class="hunters-mobile-marks">${mobileMark("nodes", "nodes")}${mobileMark("connections", "connections")}</div></section>
-        <section class="hunters-mobile-key"><h3>Site locations</h3><div class="hunters-mobile-places">${places.map((place, index) => `<div class="hunters-mobile-place"><span class="hunters-mobile-place-number">${index + 1}</span><span>${escapeHtml(place)}</span></div>`).join("")}</div></section>
-        <section class="hunters-mobile-key hunters-mobile-key--metrics"><h3>Surface Deviation From Mean Temp</h3><div class="hunters-mobile-heat-scale" aria-hidden="true"></div><div class="hunters-mobile-scale-range"><span>&lt; - 8° C</span><span>&gt; 8° C</span></div><h3>Annualized Foot Traffic</h3><div class="hunters-mobile-traffic"><span>Low</span><span class="hunters-complete-traffic-wedge" aria-hidden="true"></span><span>High</span></div><p>High heat exposure coincides with sustained foot traffic, revealing a gap between environmental performance and urban activity. The project leverages this condition to introduce a shaded, productive corridor that improves comfort while supporting co-located use.</p></section>
+      <div class="hp-map">${projectMedia(project, image.src, image.caption || project.title)}</div>
+      <div class="hp-analysis">
+        <ol aria-label="Site locations">${places.map((place, i) =>
+          `<li><span>${escapeHtml(place)}</span>${symbol(1236.5,176.5 + i * 20.25,18,18)}</li>`).join("")}</ol>
+        <div class="hp-metrics">
+          <strong>Surface Deviation From Mean Temp</strong>
+          <div class="hp-meter">&lt; - 8° C ${symbol(1136,367.5,174,10)} &gt; 8° C</div>
+          <strong>Annualized Foot Traffic</strong>
+          <div class="hp-meter">Low ${symbol(1136,406.5,174,10)} High</div>
+        </div>
+        <p>High heat exposure coincides with sustained foot traffic, revealing a gap between environmental performance and urban activity. The project leverages this condition to introduce a shaded, productive corridor that improves comfort while supporting co-located use.</p>
       </div>
     </div>`;
   }
@@ -3392,6 +3444,7 @@
 
     return `
       <article class="project-story-text project-question-subtitle">
+        ${image.heading ? `<h2 class="story-heading">${escapeHtml(image.heading)}</h2>` : ""}
         ${paragraphs}
       </article>
     `;
@@ -3464,6 +3517,7 @@
 
   function projectImageAlt(project, src, alt = "") {
     const supplied = String(alt || "").trim();
+    if (project.id === "union-square-museum" && supplied) return supplied;
     const genericAlt =
       !supplied ||
       supplied === project.title ||
@@ -3481,21 +3535,21 @@
   }
 
   function imageDimensionAttrs(src) {
-    const dimensions = imageDimensions[src];
+    const dimensions = imageDimensions[src] || imageDimensions[src.split("?")[0]];
     if (!Array.isArray(dimensions)) return "";
     const [width, height] = dimensions;
     if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) return "";
     return ` width="${Math.round(width)}" height="${Math.round(height)}"`;
   }
 
-  function projectImage(project, src, alt = "", className = "", mobileSrc = "") {
+  function projectImage(project, src, alt = "", className = "", mobileSrc = "", priority = false) {
     const originalSrc = src.includes("/") ? src : `${project.imageBase || ""}${src}`;
     const imageSrc = optimizedSrc(originalSrc);
     const imageClass = `project-lightbox-trigger${className ? ` ${className}` : ""}`;
     const imageAlt = projectImageAlt(project, src, alt);
     const label = `Open larger image: ${imageAlt}`;
     const dimensionAttrs = imageDimensionAttrs(imageSrc) || imageDimensionAttrs(originalSrc);
-    const img = `<img class="${escapeHtml(imageClass)}" src="${escapeHtml(encodeURI(imageSrc))}" alt="${escapeHtml(imageAlt)}" loading="lazy" decoding="async" data-image-skeleton${dimensionAttrs} tabindex="0" role="button" aria-label="${escapeHtml(label)}">`;
+    const img = `<img class="${escapeHtml(imageClass)}" src="${escapeHtml(encodeURI(imageSrc))}" alt="${escapeHtml(imageAlt)}" ${priority ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async" data-image-skeleton${dimensionAttrs} tabindex="0" role="button" aria-label="${escapeHtml(label)}">`;
     if (!mobileSrc) return img;
 
     const mobileImageSrc = optimizedSrc(mobileSrc.includes("/") ? mobileSrc : `${project.imageBase || ""}${mobileSrc}`);
@@ -3547,6 +3601,220 @@
     `;
   }
 
+  function initArchiveViews() {
+    const board = document.querySelector(".project-story-frame--union-archives .project-story-board");
+    if (!board) return;
+    const controls = document.createElement("div");
+    controls.className = "archive-controls";
+    controls.setAttribute("role", "group");
+    controls.setAttribute("aria-label", "Archive drawings by Nancy Liu");
+    const drawings = Array.from(board.children).filter(el => !el.classList.contains("project-story-item--archive-interior"));
+    const sites = document.createElement("div");
+    sites.className = "archive-controls archive-sites";
+    sites.setAttribute("role", "group");
+    sites.setAttribute("aria-label", "Archive location");
+    let locationIndex = 0;
+    let view = 0;
+    function select(index) {
+      view = index;
+      const single = index === 2 || index === 3;
+      sites.hidden = !single;
+      let position = 0;
+      drawings.forEach(el => {
+        const matches = el.classList.contains(index === 0 ? "project-story-item--item" : "project-story-item--drawing-" + (index - 1));
+        el.hidden = !matches || (single && position !== locationIndex);
+        if (matches) position++;
+      });
+      Array.from(controls.children).forEach((button,i) => button.setAttribute("aria-pressed", String(index === i)));
+      Array.from(sites.children).forEach((button,i) => button.setAttribute("aria-pressed", String(locationIndex === i)));
+    }
+    function addButtons(group, names, choose) {
+      names.forEach((name,i) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = name;
+        button.addEventListener("click", () => choose(i));
+        if (group === controls) button.addEventListener("pointerenter", event => {
+          if (event.pointerType === "mouse") choose(i);
+        });
+        group.append(button);
+      });
+    }
+    addButtons(controls, ["Context","Exploded","Plans","Sections","Detail"], select);
+    addButtons(sites, ["Roosevelt Building","Colonnade Row","3181 Broadway"], i => {
+      locationIndex = i;
+      select(view);
+    });
+    board.prepend(controls, sites);
+    select(0);
+  }
+
+  function initDrawingTones(root) {
+    const museum = root.dataset.projectId === 'union-square-museum';
+    const pool = root.querySelector('img[src*="short-section"]');
+    const borinquen = root.dataset.projectId === 'borinquen-healing-center';
+    if (!museum && !pool && !borinquen) return;
+    // Lift gray strokes and antialiased edges while anchoring the black cut lines.
+    const curves = museum ? [['mcny-site', 0.79], ['mcny-linework', 0.84]] : [];
+    if (borinquen) curves.push(['bor-long', 0.74]);
+    // Water spans (4403,2125) to (6143,2348) on the 7800 x 3600 sheet.
+    // Scale #e6e6e6 to #e6f2ff inside the basin, preserving black ink.
+    const basin = borinquen
+      ? ['bor-water', 1665/3600, 2503/3456, 564/3600, 270/3456]
+      : ['wood-lap-water', .56449, .59028, .22308, .06194];
+    const [waterId, x, y, width, height] = basin;
+    const water = (pool || borinquen) ? `
+      <filter id="${waterId}" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox" x="0" y="0" width="1" height="1">
+        <feComponentTransfer in="SourceGraphic" result="water" x="${x}" y="${y}" width="${width}" height="${height}">
+          <feFuncG type="linear" slope="1.052174"/>
+          <feFuncB type="linear" slope="1.108696"/>
+        </feComponentTransfer>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="water"/></feMerge>
+      </filter>` : '';
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.style.cssText = 'position:absolute;width:0;height:0;pointer-events:none';
+    // The hatch repeats along x+y. Shift a clean strip by 80 source pixels
+    // on each axis to cover only the printed scale on the 3200 x 1143 sheet.
+    const ground = pool ? `
+      <filter id="wood-ground" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox" x="0" y="0" width="1" height="1">
+        <feOffset in="SourceGraphic" dx="${-80/3200}" dy="${80/1143}" result="shifted"/>
+        <feFlood x=".838" y=".848" width=".106" height=".043" result="patch"/>
+        <feComposite in="SourceGraphic" in2="patch" operator="out" result="sheet"/>
+        <feComposite in="shifted" in2="patch" operator="in" result="hatch"/>
+        <feMerge><feMergeNode in="sheet"/><feMergeNode in="hatch"/></feMerge>
+      </filter>` : '';
+    svg.innerHTML = '<defs>' + water + ground + curves.map(([id, gamma]) =>
+      '<filter id="' + id + '" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feComponentTransfer>' +
+      ['R','G','B'].map(c => '<feFunc' + c + ' type="gamma" amplitude="1" exponent="' + gamma + '" offset="0"/>').join('') +
+      '</feComponentTransfer></filter>').join('') + '</defs>';
+    document.body.append(svg);
+  }
+
+  function initDrawingScales() {
+    const root = document.querySelector('.project-shell, [data-selected-canvas]');
+    if (!root) return;
+    initDrawingTones(root);
+    // Full sheet span in feet, then clockwise north from page up. No arrow on sections.
+    // Registration uses the visible crop, not the browser width or image DPI.
+    const sheets = [
+      [/site-plan-light/,1536,60.6],
+      [/plan-(one|two|three)-studio/,576,60.6],
+      [/(transverse|longitudinal)-section(-studio)?\.webp/,704],
+      [/pavilion-detail-studio/,72],
+      [/liu-(27|33)-fine/,1248,-45],
+      [/liu-37-fine/,1248,-30],
+      [/liu-(28|34|38)-fine/,1248],
+      // Wood Street. The three registered plan layers share one 320 ft sheet.
+      [/site-plan-3a006|Wood Street Pool\/site plan/i,1152,0,[79,92,96,100]],
+      [/short[- ]section/i,208,null,[85,78,97,86]],
+      [/environmental[- ]section/i,800/3],
+      [/short-elevation/i,240],
+      [/long-elevation(?!-render)/i,336,null,[90,81,98,88]],
+      [/detail-sheet - Mobile/i,32],
+      [/wood-street-pool-envelope-detail/,45,null,null,true],
+      [/enfield-food-pantry-envelope-detail/,28.3,null,null,true],
+      // Selected Works, pp. 14–15. Perspective scale applies at the section plane.
+      [/Figure Ground Plan render/i,5376,0,null,true],
+      [/(Ground|Upper) Floor Plan render/i,672,-13.5],
+      [/section-perspective(-render|-8e3)/i,193,null,null,true],
+      [/long-site-section/i,1278,null,null,true],
+      [/long-elevation-render/i,639,null,null,true],
+      // Enfield print layouts and structural grid. Phasing plates are diagrams.
+      [/04-23[-_ ]site/i,1769,90,null,true],
+      [/05-01[-_ ]plan/i,610.13,90,null,true],
+      [/main[- ]building[- ]longitudinal/i,384],
+      [/transverse[- ]section/i,112.72],
+      [/chapel[- ]longitudinal/i,150.19,null,null,true],
+      [/pavilion section/i,106,null,null,true],
+      [/CHAPEL[- ]SECTION[- ]PDF/i,90,null,null,true],
+      [/detail-section-png|DETAIL SECTION png/i,41],
+      // Borinquen, Arch 2101 portfolio pp. 20–24.
+      [/floor-plan-317c|Borinquen Healing Center\/Floor Plan/i,960,0,[87,95.5,97.7,98.5]],
+      // North up, 8971 px at 300 dpi, 1/64 inch per foot.
+      [/bor-site/,8971 * 64 / 300,0],
+      [/bor-full/,960], [/bor-(dining|exercise)/,256], [/bor-(pool|kitchen)/,100],
+      [/Cookhouse (Lower|Upper) Floor Plan/i,88,0,null,true],
+      [/\[de\]construct .*\/(plan|side-elevation|front-elevation|back-elevation)\.png/i,10.5],
+      [/01-site-plans-locator/,3200*50/130,0,[4,74,11,90]],
+      [/04-stage-plan/,3200*8/220,41,[86,89,98,95]]
+    ];
+    function keyFor(host, feet, north, approx) {
+      const key = document.createElement('span');
+      key.className = 'drawing-measures';
+      key.innerHTML = '<span class="drawing-scale"><span></span><span></span><span></span><span></span><span></span></span>' +
+        (north != null ? `<svg width="24" height="24" viewBox="0 0 34 34" role="img" aria-label="North ${north === 0 ? 'up' : Math.abs(north) + ' degrees ' + (north < 0 ? 'left' : 'right') + ' of vertical'}"><circle cx="17" cy="17" r="15" fill="none" stroke="currentColor"/><path d="M17 17 V2" transform="rotate(${north} 17 17)" stroke="currentColor" stroke-width="2.6"/></svg>` : '');
+      host.append(key);
+      const bar = key.firstElementChild;
+      if (approx) bar.classList.add('approximate');
+      return width => {
+        if (!width) return;
+        const inches = feet < 20;
+        const span = feet * (inches ? 12 : 1);
+        const limit = width - (north == null ? 24 : 72);
+        const steps = [0.5,1,1.5,2,3,4,5,6,8,10,12,16,20,25,30,40,50,60,75,80,100,125,150,200,250,300,400,500];
+        const options = steps.filter(n => 16*n*width/span <= limit);
+        const step = options.find(n => 16*n*width/span >= Math.min(160,limit*.8)) || options.at(-1) || .5;
+        bar.style.width = (1600*step/span) + '%';
+        bar.setAttribute('aria-label', (approx ? 'Approximate scale in ' : 'Scale in ') + (inches ? 'inches' : 'feet'));
+        bar.querySelectorAll('span').forEach((label,i) => {
+          label.textContent = [1,3,6,10,16][i]*step + (inches ? '″' : '′');
+        });
+      };
+    }
+    const pool = root.querySelector('.pool-scale');
+    if (pool) {
+      pool.replaceChildren();
+      const resize = keyFor(pool,320,0);
+      new ResizeObserver(() => resize(pool.clientWidth)).observe(pool);
+    }
+    const redraw = [];
+    root.querySelectorAll('.project-story-frame img, .selected-image-card img').forEach(img => {
+      if (img.closest('.pool-drawing, .pool-scale, .drawing-sheet')) return;
+      const src = decodeURIComponent(img.getAttribute('src') || '');
+      const sheet = sheets.find(([re]) => re.test(src));
+      if (!sheet || !sheet[1]) return;
+      const [, feet, north, mask, approx] = sheet;
+      const museum = root.dataset.projectId === 'union-square-museum';
+      const wrap = document.createElement('span');
+      wrap.className = museum ? 'drawing-sheet' + (feet === 72 ? ' drawing-sheet--detail' : '') : 'sheet-key';
+      wrap.dataset.feet = feet;
+      const resize = keyFor(wrap, feet, north, approx);
+      if (museum) {
+        img.before(wrap);
+        wrap.prepend(img);
+        new ResizeObserver(([entry]) => resize(entry.contentRect.width)).observe(wrap);
+        return;
+      }
+      const host = img.closest('.project-story-item,.selected-image-card,.project-story-frame');
+      if (!host) return;
+      if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+      host.append(wrap);
+      if (/environmental[- ]section/i.test(src) && document.getElementById('wood-ground')) {
+        img.style.filter = 'url("#wood-ground")';
+      }
+      if (mask) {
+        const [x,y,r,b] = mask;
+        img.style.clipPath = `polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,${x}% ${y}%,${r}% ${y}%,${r}% ${b}%,${x}% ${b}%,${x}% ${y}%)`;
+      }
+      const update = () => {
+        if (!img.naturalWidth || !img.offsetWidth) return;
+        const rect = img.getBoundingClientRect(), parent = host.getBoundingClientRect();
+        const w = Math.min(rect.width,rect.height * img.naturalWidth / img.naturalHeight);
+        const h = w * img.naturalHeight / img.naturalWidth;
+        wrap.style.width = w+'px';
+        wrap.style.left = (rect.left-parent.left+(rect.width-w)/2)+'px';
+        wrap.style.top = (rect.top-parent.top+(rect.height+h)/2+6)+'px';
+        resize(w);
+      };
+      const observer = new ResizeObserver(update);
+      observer.observe(img);
+      observer.observe(host);
+      img.addEventListener('load',update);
+      redraw.push(update);
+    });
+    if (redraw.length) window.addEventListener('resize', () => redraw.forEach(fn => fn()));
+  }
   function initProjectLightbox() {
     const root = document.querySelector(".project-shell");
     if (!root) return;
@@ -3573,9 +3841,27 @@
       "project-story-frame--enfield-site-plan-sequence",
       "project-story-frame--hunters-workshop-sequence",
       "project-story-frame--hunters-native-parti",
+      "project-story-frame--hunters-complete-diagram",
       "project-story-frame--deconstruct-crossfade"
     ];
     let previousFocus = null;
+    let background = [];
+    // A responsive preview can be replaced by its original only after it decodes.
+    // A slow or failed request must leave the existing view in place.
+    function enlarge(target, source) {
+      const current = source.currentSrc || source.src;
+      target.loading = "eager";
+      target.src = current;
+      const original = window.PORTFOLIO_FULL_SIZE?.[decodeURIComponent(new URL(current).pathname)];
+      if (!original) return;
+      const large = new Image();
+      large.src = original;
+      large.decode().then(() => {
+        if (target.isConnected && target.src === current && lightbox.classList.contains("is-open")) {
+          target.src = original;
+        }
+      }).catch(() => {});
+    }
 
     function clearLightboxMedia() {
       image.removeAttribute("src");
@@ -3590,18 +3876,22 @@
 
     function closeLightbox() {
       lightbox.classList.remove("is-open");
-      lightbox.setAttribute("aria-hidden", "true");
+      background.forEach(element => { element.inert = false; });
+      background = [];
       document.body.classList.remove("project-lightbox-open");
       clearLightboxMedia();
-      if (previousFocus && document.contains(previousFocus)) previousFocus.focus();
+      if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
+      previousFocus = null;
+      lightbox.setAttribute("aria-hidden", "true");
     }
 
     function openLightbox(sourceImage) {
-      previousFocus = document.activeElement;
+      previousFocus = sourceImage;
       clearLightboxMedia();
       const frame = sourceImage.closest(".project-story-frame");
       const animatedLayout = animatedLayouts.find((layout) => frame?.classList.contains(layout));
-      const board = frame?.querySelector(".project-story-board");
+      const poolDrawing = sourceImage.closest(".pool-drawing");
+      const board = poolDrawing || frame?.querySelector(".project-story-board");
       const rawCaptionText =
         sourceImage.closest("figure")?.querySelector("figcaption")?.textContent?.trim() ||
         sourceImage.closest(".project-story-item")?.querySelector(".project-story-item-caption")?.textContent?.trim() ||
@@ -3609,9 +3899,10 @@
         "";
       const captionText = imagePreviewCaption(rawCaptionText);
 
-      if (animatedLayout && board) {
+      if ((poolDrawing || animatedLayout) && board) {
         const clone = board.cloneNode(true);
         clone.classList.add("project-lightbox-board");
+        if (poolDrawing) enlarge(clone.querySelector("img"), sourceImage);
         clone.querySelectorAll(".project-lightbox-trigger").forEach((node) => {
           node.classList.remove("project-lightbox-trigger");
           node.removeAttribute("tabindex");
@@ -3620,9 +3911,9 @@
         });
         image.hidden = true;
         figure.insertBefore(clone, closeButton);
-        figure.classList.add(animatedLayout, "is-animated", "visible");
+        if (animatedLayout) figure.classList.add(animatedLayout, "is-animated", "visible");
       } else {
-        image.src = sourceImage.currentSrc || sourceImage.src;
+        enlarge(image, sourceImage);
         image.alt = sourceImage.alt || "";
       }
 
@@ -3634,7 +3925,11 @@
       lightbox.classList.add("is-open");
       lightbox.setAttribute("aria-hidden", "false");
       document.body.classList.add("project-lightbox-open");
-      closeButton.focus();
+      closeButton.focus({ preventScroll: true });
+      background = Array.from(document.body.children).filter(element =>
+        element instanceof HTMLElement && element !== lightbox && !element.inert &&
+        !element.matches("script, style, link"));
+      background.forEach(element => { element.inert = true; });
     }
 
     function lightboxImageFromTarget(target) {
@@ -3666,7 +3961,13 @@
       if (event.target === lightbox || event.target === lightbox.querySelector(".project-lightbox-stage")) closeLightbox();
     });
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && lightbox.classList.contains("is-open")) closeLightbox();
+      if (!lightbox.classList.contains("is-open")) return;
+      if (event.key === "Escape") closeLightbox();
+      // Close is the only interactive element in this dialog.
+      if (event.key === "Tab") {
+        event.preventDefault();
+        closeButton.focus({ preventScroll: true });
+      }
     });
   }
 
@@ -3825,7 +4126,6 @@
 
   initCustomCursor();
   initMobileMenu();
-  initEmailCompose();
   initContactSocialLinks();
   initSelectedPage();
   renderHero();
@@ -3837,7 +4137,41 @@
   renderCompactIndex();
   renderCatalogue();
   renderProjectDetail();
+
+  // The original 7800px section uses 46px capitals on 72px baselines.
+  const poolSection = document.querySelector(".project-story-frame--wood-pool-section-large img");
+  if (poolSection) {
+    const sectionMetrics = new ResizeObserver(([{ contentRect }]) => {
+      const width = Math.min(contentRect.width, contentRect.height * 7800 / 3600);
+      if (!width) return;
+      const root = document.documentElement.style;
+      root.setProperty("--pool-type", (width * 46 / (7800 * 0.69)) + "px");
+      root.setProperty("--pool-leading", (width * 72 / 7800) + "px");
+    });
+    sectionMetrics.observe(poolSection);
+  }
+
+  // SVG coordinates scale with the drawing. Keep the labels at body size
+  // while respecting the width of the smallest museum section.
+  const sections = document.querySelectorAll(".union-parti svg");
+  if (sections.length) {
+    const labelSize = new ResizeObserver(entries => {
+      for (const { target, contentRect } of entries) {
+        if (!contentRect.width) continue;
+        const size = 14 * target.viewBox.baseVal.width / contentRect.width;
+        target.style.setProperty("--section-label-size", Math.min(36, size) + "px");
+      }
+    });
+    sections.forEach(section => labelSize.observe(section));
+  }
   initImageSkeletons();
+  document.querySelectorAll(".union-plans > label").forEach(label => {
+    label.addEventListener("pointerenter", event => {
+      if (event.pointerType === "mouse" && label.control) label.control.checked = true;
+    });
+  });
+  initArchiveViews();
+  initDrawingScales();
   initProjectLightbox();
   initHuntersPointAnimation();
   ensureProjectNavigation();
