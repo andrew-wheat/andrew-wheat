@@ -543,6 +543,12 @@ window.PORTFOLIO_PROJECTS = [
         "text": "The ground level acts as a mediator rather than a boundary. Movement slows into an eddy around the plaza, distributing workshops, vendor stalls, community services, kitchens, laundries, and gardens as rooms along a public edge."
       },
       {
+        "src": "plaza-aerial-v4.webp",
+        "mobileSrc": "plaza-aerial-square-v4.webp",
+        "caption": "Aerial view of vendor stalls along the stepped plaza, with private gardens between the foreground buildings.",
+        "layout": "hunters-plaza"
+      },
+      {
         "src": "Speculative Circulation model.png",
         "caption": "Circulation and workshop massing study.",
         "layout": "hunters-circulation-model"
@@ -1313,7 +1319,7 @@ window.PORTFOLIO_PROJECTS = [
         ]
       },
       {
-        "src": "Analytic Collage.png",
+        "src": "Analytic Collage restored.png",
         "caption": "Force and balance study.",
         "layout": "drawing"
       },
@@ -1376,7 +1382,7 @@ window.PORTFOLIO_PROJECTS = [
         "caption": "Final kinetic chair object"
       },
       {
-        "src": "Analytic Collage.png",
+        "src": "Analytic Collage restored.png",
         "caption": "Force and balance study"
       },
       {
@@ -1564,6 +1570,23 @@ window.PORTFOLIO_PROJECTS = [
         ]
       },
       {
+        "layout": "cookhouse-sections",
+        "items": [
+          {
+            "src": "project/curanto-cookhouse/drawings/curanto-section-ew.svg",
+            "caption": "Section A–A′. The worktables lead to the cooking pit, where a bed of hot stones sits just below the floor.",
+            "label": "Section A–A′\nThe worktables lead to the cooking pit, where a bed of hot stones sits just below the floor.",
+            "className": "curanto-view"
+          },
+          {
+            "src": "project/curanto-cookhouse/drawings/curanto-section-ns.svg",
+            "caption": "Section B–B′. The floor stays level as the hillside falls away. Timber panels tilt open above the fire to let smoke escape.",
+            "label": "Section B–B′\nThe floor stays level as the hillside falls away. Timber panels tilt open above the fire to let smoke escape.",
+            "className": "curanto-view"
+          }
+        ]
+      },
+      {
         "layout": "cookhouse-study-pair",
         "caption": "Early model studies test roof weight, shadow, and the interval between walls.",
         "items": [
@@ -1576,6 +1599,23 @@ window.PORTFOLIO_PROJECTS = [
             "src": "Andrew Wheat_ajw288_01B_study Model (2).jpg",
             "caption": "Early gabion wall study model.",
             "className": "study-two"
+          }
+        ]
+      },
+      {
+        "layout": "cookhouse-elevations",
+        "items": [
+          {
+            "src": "project/curanto-cookhouse/drawings/curanto-elevation-ew.svg",
+            "caption": "East–west elevation. The roof runs the full width of the cookhouse. Gaps between the gabion walls frame views into the trees.",
+            "label": "East–west elevation\nThe roof runs the full width of the cookhouse. Gaps between the gabion walls frame views into the trees.",
+            "className": "curanto-view"
+          },
+          {
+            "src": "project/curanto-cookhouse/drawings/curanto-elevation-ns.svg",
+            "caption": "North–south elevation. At the uphill end, the roof meets the bank. Downhill, the gabions extend beneath the floor to meet the slope.",
+            "label": "North–south elevation\nAt the uphill end, the roof meets the bank. Downhill, the gabions extend beneath the floor to meet the slope.",
+            "className": "curanto-view"
           }
         ]
       },
@@ -1795,7 +1835,32 @@ window.PORTFOLIO_PROJECTS = [
   }
 ];
 
-window.ARCHIVED_PORTFOLIO_PROJECTS = [];
+window.ARCHIVED_PORTFOLIO_PROJECTS = [
+  {
+    "id": "ephemeral-diptypque",
+    "siteHidden": true,
+    "workCategory": "Academic",
+    "title": "Ephemeral Diptyque",
+    "year": "2024",
+    "studio": "Cornell Architecture",
+    "type": "Study / installation",
+    "themes": [
+      "sequence",
+      "atmosphere",
+      "image"
+    ],
+    "summary": "An architectural image sequence study exploring atmosphere, temporality, pairing, and spatial reading.",
+    "question": "How can a temporary image sequence shape architectural reading?",
+    "operation": "Use atmosphere, sequence, and image pairing as a spatial study.",
+    "position": {
+      "x": 67,
+      "y": 88,
+      "rotation": -4
+    },
+    "shape": "porous",
+    "imageBase": "assets/images/Projects/Ephemeral Diptypque/"
+  }
+];
 
 window.ARCHITECTURE_WORDS = [
   "collaboration",

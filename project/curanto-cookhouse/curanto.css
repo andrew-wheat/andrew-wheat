@@ -1,0 +1,92 @@
+/* The six sheets share a single responsive width. Keep the key and caption
+   in normal flow so wrapped copy never covers an image or the next sheet. */
+#project-content :is(.project-story-frame--cookhouse-plans, .project-story-frame--cookhouse-sections, .project-story-frame--cookhouse-elevations) {
+  --sheet: min(35vw, 505px, max(285px, 58svh));
+  --columns: 2;
+  --space: clamp(38px, 6vw, 104px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  min-height: 0;
+  width: 100%;
+  margin: 0;
+  padding: clamp(32px, 5vw, 88px) var(--grid-edge);
+  overflow: visible;
+}
+#project-content :is(.project-story-frame--cookhouse-plans, .project-story-frame--cookhouse-sections, .project-story-frame--cookhouse-elevations) .project-story-board {
+  display: grid !important;
+  position: relative;
+  grid-template-columns: repeat(var(--columns), minmax(0, var(--sheet))) !important;
+  justify-content: center;
+  align-items: start;
+  gap: 44px var(--space) !important;
+  width: 100% !important;
+  max-width: 100%;
+  min-width: 0 !important;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+}
+#project-content :is(.project-story-frame--cookhouse-plans, .project-story-frame--cookhouse-sections, .project-story-frame--cookhouse-elevations) .project-story-item {
+  position: relative;
+  inset: auto;
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  gap: 10px;
+}
+#project-content :is(.project-story-frame--cookhouse-plans, .project-story-frame--cookhouse-sections, .project-story-frame--cookhouse-elevations) .project-story-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  max-height: none !important;
+}
+#project-content .project-story-frame--cookhouse-plans .project-story-item img { aspect-ratio:3300/3918 }
+#project-content .project-story-item--curanto-view img { aspect-ratio:4/3 }
+#project-content :is(.project-story-frame--cookhouse-plans, .project-story-item--curanto-view) .sheet-key {
+  position: static;
+  width: 100% !important;
+  min-height: 27px;
+  flex: none;
+}
+#project-content .project-story-item--curanto-view .project-story-item-label {
+  order: 2;
+  display: block;
+  opacity: 1;
+  white-space: pre-line;
+  text-align: left;
+  margin: 0;
+  max-width: 48ch;
+  font-size: 14px;
+  line-height: 1.45;
+  letter-spacing: normal;
+  font-weight: 400;
+}
+#project-content .project-story-item--curanto-view .project-story-item-label::first-line {
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 2;
+}
+@media(max-width: 768px) {
+  #project-content :is(.project-story-frame--cookhouse-plans, .project-story-frame--cookhouse-sections, .project-story-frame--cookhouse-elevations) {
+    --sheet: min(84vw, 450px, max(275px, 62svh));
+    --columns: 1;
+    padding: 70px 16px 24px;
+  }
+}
+
+/* Keep the caption baselines aligned across each paired drawing. */
+#project-content .project-story-item--curanto-view:first-child .sheet-key,
+#project-content .project-story-frame--cookhouse-plans .project-story-item:first-child .sheet-key {
+  visibility: hidden;
+}
+@media (max-width: 768px) {
+  /* The upper floor is shown first on phones. */
+  #project-content .project-story-frame--cookhouse-plans .project-story-item--lower:first-child .sheet-key { visibility: visible; }
+  #project-content .project-story-frame--cookhouse-plans .project-story-item--upper .sheet-key,
+  #project-content .project-story-item--curanto-view:first-child .sheet-key { display:none; }
+}

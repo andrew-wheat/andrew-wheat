@@ -3734,7 +3734,8 @@
       // North up, 8971 px at 300 dpi, 1/64 inch per foot.
       [/bor-site/,8971 * 64 / 300,0],
       [/bor-full/,960], [/bor-(dining|exercise)/,256], [/bor-(pool|kitchen)/,100],
-      [/Cookhouse (Lower|Upper) Floor Plan/i,88,0,null,true],
+      [/Cookhouse (Lower|Upper) Floor Plan/i,88,0],
+      [/curanto-(section|elevation)-(ns|ew)\.svg/i,88],
       [/\[de\]construct .*\/(plan|side-elevation|front-elevation|back-elevation)\.png/i,10.5],
       [/01-site-plans-locator/,3200*50/130,0,[4,74,11,90]],
       [/04-stage-plan/,3200*8/220,41,[86,89,98,95]]
@@ -3767,6 +3768,16 @@
       pool.replaceChildren();
       const resize = keyFor(pool,320,0);
       new ResizeObserver(() => resize(pool.clientWidth)).observe(pool);
+    }
+    const cookhousePlan = root.querySelector('.project-story-frame--cookhouse-plans img');
+    if (cookhousePlan) {
+      const matchPlan = () => {
+        const {width,height} = cookhousePlan.getBoundingClientRect();
+        const span = Math.min(width,height*3300/3918);
+        if (span) root.style.setProperty('--curanto-span', span+'px');
+      };
+      new ResizeObserver(matchPlan).observe(cookhousePlan);
+      matchPlan();
     }
     const redraw = [];
     root.querySelectorAll('.project-story-frame img, .selected-image-card img').forEach(img => {

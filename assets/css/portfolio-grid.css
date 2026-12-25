@@ -308,6 +308,27 @@ body[data-page="landing-minimal"] .minimal-landing-visual { margin: 0; max-width
   body[data-page="work"] .work-catalogue[data-view="list"] .project-card-text { grid-column: 4 / -1; }
 }
 
+.project-shell[data-project-id="hunters-point"] .project-story > .project-story-frame--hunters-plaza {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0 var(--grid-edge) var(--project-frame-space, 32px);
+}
+.project-story-frame--hunters-plaza picture {
+  width: min(100%, 1360px, max(720px, 144svh));
+  aspect-ratio: 16 / 9;
+}
+.project-story-frame--hunters-plaza picture img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+}
+@media (max-width: 768px) {
+  .project-story-frame--hunters-plaza picture {
+    width: min(100%, max(360px, 90svh));
+    aspect-ratio: 1;
+  }
+}
+
 /* Hunter's Point: real type paired with the original sheet's map and symbols. */
 body[data-page="project"] .project-shell .project-story-frame--hunters-complete-diagram {
   box-sizing: border-box;
@@ -1005,4 +1026,202 @@ img[src*="/bor-pool.webp"] { filter: grayscale(1) url("#bor-water"); }
 @media (hover: none), (pointer: coarse) {
   .project-card .project-thumb .project-thumb-image--base { opacity: 1; }
   .project-card .project-thumb .work-hover { display: none; }
+}
+
+
+/* Keep a real grid track under the absolutely positioned sequence layers. */
+@media (max-width: 900px) {
+  .project-shell .project-story-frame:is(.project-story-frame--hunters-workshop-sequence, .project-story-frame--enfield-site-plan-sequence) {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding: clamp(28px, 6vw, 56px) var(--grid-edge);
+  }
+  .project-shell .project-story-frame--hunters-workshop-sequence .project-story-board {
+    max-width: min(620px, max(300px, 80svh));
+    min-height: 0;
+    aspect-ratio: 1;
+  }
+  .project-shell .project-story-frame--hunters-workshop-sequence .project-story-item img {
+    max-height: none;
+  }
+  .project-shell[data-project-id="enfield-food-pantry"] .project-story-frame--story-text {
+    min-height: 0;
+    padding-block: clamp(44px, 7vw, 68px);
+  }
+  .project-shell[data-project-id="enfield-food-pantry"] .project-story-frame:is(.project-story-frame--enfield-rendering, .project-story-frame--enfield-model-photo) {
+    padding-block: clamp(46px, 9vw, 80px);
+  }
+  body:is([data-page="work"], [data-page="selected"]) .project-page-nav {
+    position: static;
+    margin: 32px var(--grid-edge) 0;
+  }
+  body:is([data-page="work"], [data-page="selected"]) .project-page-nav-link {
+    width: 44px;
+    height: 44px;
+  }
+  .selected-scatter.has-items {
+    row-gap: clamp(72px, 18vw, 124px);
+  }
+}
+
+/* Short phone layouts need room for the carousel controls. */
+@media (max-height: 500px) and (max-width: 900px) and (orientation: landscape) {
+  body[data-page="landing-minimal"] .minimal-landing {
+    padding-top: 72px;
+    row-gap: 28px;
+  }
+  body[data-page="landing-minimal"] .minimal-landing .minimal-landing-media {
+    width: min(100%, (100svh - 126px) * 16 / 9);
+  }
+  .project-shell[data-project-id="a-chair-is-a-toy"] .project-story-frame--drawing img {
+    max-height: 82svh;
+  }
+}
+
+/* Reserve the 26px scale and its 6px offset in the stacked drawing rows. */
+@media (max-width: 768px) {
+  .project-shell .project-story-frame:is(.project-story-frame--hunters-drawing-large,
+    .project-story-frame--enfield-site-drawing, .project-story-frame--enfield-plan-wide,
+    .project-story-frame--enfield-section-large, .project-story-frame--enfield-section-wide,
+    .project-story-frame--enfield-detail-large) {
+    padding-block: clamp(20px, 5vw, 36px) clamp(50px, 9vw, 68px);
+  }
+  .project-shell .project-story-frame:is(.project-story-frame--deconstruct-plan-elevation-pair,
+    .project-story-frame--deconstruct-front-back-pair) .project-story-item:has(.sheet-key) {
+    margin-bottom: 36px;
+  }
+  .project-shell .project-story-frame--deconstruct-board-large {
+    padding-block: 24px;
+  }
+}
+@media (max-width: 349px) {
+  body[data-page="work"] .work-catalogue[data-view="grid"] {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
+  }
+}
+
+/* The tablet grid used a viewport-height minimum even for thin sections. */
+@media (min-width: 769px) and (max-width: 900px) {
+  .project-shell[data-project-id] .project-story > .project-story-frame {
+    min-height: 0;
+    padding-block: clamp(48px, 6.5vw, 60px);
+  }
+  .project-shell[data-project-id="wood-street-pool"] .project-story :is(.project-story-frame--wood-pool-mech-system, .project-story-frame--wood-pool-model-row) {
+    width: min(100%, 768px);
+    min-width: 0;
+    padding-inline: var(--grid-edge);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .project-shell[data-project-id="borinquen-healing-center"] .project-story-frame--drawing img {
+    max-height: 88svh;
+  }
+}
+@media (min-width: 769px) {
+  .project-shell .project-annotations {
+    min-height: 0;
+    padding-block: clamp(80px, 13svh, 152px);
+  }
+  .project-shell[data-project-id="woven-pavilion"] .project-story-frame--woven-iso-large img,
+  .project-shell[data-project-id] .project-story-frame--cookhouse-axon-large img,
+  .project-shell[data-project-id] .project-story-frame--deconstruct-board-large img {
+    max-height: max(440px, 104svh);
+    object-fit: contain;
+  }
+}
+@media (min-width: 901px) {
+  body[data-selected-collection="models"] .selected-image-card[data-selected-key="1"] {
+    width: 87%;
+  }
+  body[data-selected-collection="models"] .selected-image-card:last-child {
+    grid-row-end: span 10;
+  }
+  .selected-scatter .selected-image-card :is(.selected-model-meta, .selected-drawing-meta, .selected-rendering-meta, .selected-camera-meta) {
+    font-size: 12px;
+  }
+}
+@media (min-width: 901px) and (max-width: 999px) {
+  .cv-section { grid-template-columns: 1.75fr 3.25fr 5fr; }
+}
+/* Keep the room key legible when the section lettering scales below text size. */
+.project-story .pool-plans .pool-key {
+  font-size: max(11px, var(--pool-type, 11px));
+  --pool-leading: 1.25;
+}
+.project-story .pool-plans .pool-number {
+  font-size: max(9px, var(--pool-type, 11px));
+}
+@media (max-width: 900px) {
+  .project-story .pool-plans .pool-key {
+    column-count: 2;
+    column-gap: 12px;
+    width: min(100%, 560px);
+  }
+  .pool-plans .pool-key > div { break-inside: avoid; }
+}
+@media (min-width: 500px) and (max-width: 960px) and (max-height: 500px) and (orientation: landscape) {
+  .project-story .pool-plans .pool-key {
+    column-count: 1;
+    margin-top: 0;
+    width: 185px;
+  }
+  .pool-plans .union-plan { min-height: 192px; }
+}
+@media (max-width: 499px) and (max-height: 500px) {
+  .union-plans.pool-plans { --pool-width: min(100%, 66svh); }
+  .pool-plans .pool-drawing, .pool-plans .pool-scale { left: auto; }
+  .pool-plans .union-plan .pool-key { position: static; }
+}
+@media (min-width: 961px), (min-width: 901px) and (min-height: 501px) {
+  .union-plans.pool-plans { --pool-width: min(100%, max(560px, 126svh)); }
+}
+/* Keep tall sheets readable on short screens and contained on square displays. */
+@media (orientation: landscape) and (max-height: 600px) and (max-width: 960px) {
+  .project-shell[data-project-id="borinquen-healing-center"] .project-story-frame--drawing img,
+  .project-shell[data-project-id="curanto-cookhouse"] .project-story-frame--cookhouse-axon-large img {
+    max-height: clamp(400px, 108svh, 520px);
+  }
+}
+@media (max-width: 900px) and (orientation: landscape),
+       (min-width: 600px) and (max-width: 900px) and (min-aspect-ratio: 9/10) {
+  .selected-scatter.has-items .selected-image-card img,
+  .project-shell[data-project-id="union-square-museum"] :is(.project-story-frame--union-axon, .project-story-frame--union-detail, .project-story-frame--union-archives, .project-story-frame--union-sketches) img,
+  .project-shell[data-project-id] :is(.project-story-frame--image,
+    .project-story-frame--enfield-current-photo, .project-story-frame--enfield-rendering,
+    .project-story-frame--hunters-model-feature, .project-story-frame--hunters-drawing-large) img {
+    max-height: max(360px, 108svh);
+    object-fit: contain;
+  }
+  #project-content #assembly.project-story-frame--canteen-making .project-story-board {
+    max-width: max(270px, 81svh);
+  }
+  .project-story-frame--wood-pool-detail-pair .project-story-board {
+    width: min(100%, 520px, max(264px, 74svh));
+  }
+}
+
+/* Keep the first two labels separate on the shortest graphic scales. */
+.drawing-scale { container-type: inline-size; }
+@container (max-width: 132px) {
+  .drawing-scale span:first-child { transform: translateX(-92%); }
+}
+
+/* Tighten only the long pauses in the staggered desktop galleries. */
+@media (min-width: 901px) {
+  body[data-selected-collection="models"] .selected-image-card:nth-child(n+7) {
+    grid-row-start: calc(var(--selected-grid-row) - 5);
+  }
+  body[data-selected-collection="models"] .selected-image-card:nth-child(n+13) {
+    grid-row-start: calc(var(--selected-grid-row) - 17);
+  }
+  body[data-selected-collection="photography"] .selected-image-card:nth-child(n+6) {
+    grid-row-start: calc(var(--selected-grid-row) - 4);
+  }
+  body[data-selected-collection="photography"] .selected-image-card:nth-child(n+7) {
+    grid-row-start: calc(var(--selected-grid-row) - 8);
+  }
+  body[data-selected-collection="renderings"] .selected-image-card[data-selected-key="zoomed-out-render-final-edited-tall"] {
+    grid-row-start: calc(var(--selected-grid-row) - 5);
+  }
 }

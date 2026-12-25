@@ -103,6 +103,8 @@ window.PORTFOLIO_OPTIMIZED_IMAGES = {
 
 
 window.PORTFOLIO_IMAGE_DIMENSIONS = {
+  "assets/images/Projects/Hunter's Point Cooperative Housing/plaza-aerial-v4.webp": [2080, 1170],
+  "assets/images/Projects/Hunter's Point Cooperative Housing/plaza-aerial-square-v4.webp": [1080, 1080],
   "assets/images/Projects/Union Square Museum/museum-oblique.webp": [
     2480,
     1392
@@ -347,6 +349,7 @@ window.PORTFOLIO_IMAGE_DIMENSIONS = {
     512,
     512
   ],
+  "assets/images/Projects/A Chair is a Toy!/Analytic Collage restored.png": [1350, 1800],
   "assets/images/Projects/A Chair is a Toy!/Analytic Collage.png": [
     1350,
     1800
@@ -2144,6 +2147,8 @@ window.PORTFOLIO_CARDS = {
   }
 };
 window.PORTFOLIO_FULL_SIZE = {
+  "/assets/images/Projects/Hunter's Point Cooperative Housing/plaza-aerial-v4.webp": "/assets/images/Projects/Hunter's Point Cooperative Housing/plaza-aerial-full-v4.webp",
+  "/assets/images/Projects/Hunter's Point Cooperative Housing/plaza-aerial-square-v4.webp": "/assets/images/Projects/Hunter's Point Cooperative Housing/plaza-aerial-full-v4.webp",
   "/assets/images/optimized/site-plan-3a006f0777.webp": "/assets/images/Projects/Wood%20Street%20Pool/site%20plan.jpg",
   "/assets/images/optimized/ground-floor-plan-385c196ede.webp": "/assets/images/Projects/Wood%20Street%20Pool/Ground%20Floor%20Plan.jpg",
   "/assets/images/optimized/mech-axon-11bdba27da.webp": "/assets/images/Projects/Wood%20Street%20Pool/mech%20axon.png",
